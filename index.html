@@ -74,77 +74,29 @@ footer{position:fixed;left:0;right:0;bottom:0;height:18px;line-height:18px;text-
 .tools{display:flex;gap:10px;align-items:center;font-size:14px;color:#9aa4b5}
 .tools button{border:1px solid #3b4658;background:none;color:#cbd5e1;border-radius:12px;padding:8px 12px;font-size:14px}.tools input[type=range]{flex:1}
 #jn{display:none;gap:8px}#jn input{flex:1;font-size:22px;padding:10px;border-radius:12px;border:0}#jn button{font-size:20px;border-radius:12px;border:0;padding:0 18px}
+
+.sp{display:grid;grid-template-columns:1.05fr 1fr;gap:30px;flex:1;min-height:0}
+.sp ul{list-style:none}.sp li{font-size:25px;line-height:1.36;margin:11px 0;padding-left:30px;position:relative}
+.sp li::before{content:"●";position:absolute;left:0;top:7px;font-size:17px;color:var(--k)}
+.im{display:grid;gap:14px;min-height:0}.n1{grid-template-rows:1fr}.n2{grid-template-rows:1fr 1fr}.n3,.n4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}.n3 figure:first-child{grid-column:span 2}
+figure{position:relative;margin:0;min-height:0;border-radius:20px;overflow:hidden;box-shadow:0 10px 28px #1e3a8a26;background:#cbd5e1}
+figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+figcaption{position:absolute;left:0;right:0;bottom:0;padding:20px 12px 7px;font-size:14px;color:#fff;background:linear-gradient(transparent,#000b)}
+figure.ct{background:#0b0d12}figure.ct img{object-fit:contain}
+.pic{width:480px;height:430px}.pic figure{height:100%;border-radius:36px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.chips span{background:#fff;border-radius:99px;padding:9px 18px;font-size:20px;box-shadow:0 6px 16px #1e3a8a1a}
+.qt{font-size:40px;font-weight:800;line-height:1.2;color:var(--k);margin-bottom:6px}
+.st{background:#fff;border-radius:20px;padding:10px 22px;margin-bottom:8px;box-shadow:0 8px 24px #1e3a8a1a;display:flex;gap:18px;align-items:center}.st b{font-size:54px;color:var(--k)}.st span{font-size:21px;line-height:1.3}
+.tr{background:#fff;border-radius:22px;padding:12px 22px;box-shadow:0 12px 36px #1e3a8a1a;align-self:stretch;overflow:hidden}.tr p{font-size:18px;line-height:1.34;margin:6px 0}.tr b{color:#ff6b57}
+.c>figure{height:190px;margin:0 0 12px}.g4 h3{font-size:26px}.g4 p{font-size:21px}
+#pair{font-size:13px}#pair small{display:block;color:#64748b;margin:6px 0 10px}#pair button{border:0;border-radius:12px;background:#2563eb;color:#fff;padding:9px 16px;font-size:15px;cursor:pointer;margin-top:8px}#pair #poff{background:#e2e8f0;color:#334155}
 </style></head>
 <body>
 <div id="bar"></div>
-<div id="stage">
-
-<section class="s on"><div class="hero"><div><span class="tag">THUYẾT TRÌNH</span><h1>Mạng xã hội:<br><em>Lợi ích</em> và <em>thách thức</em></h1><p>Dành cho học sinh – sinh viên</p><p>Người thuyết trình: <b id="who">[Tên của bạn]</b></p></div><div class="orb">📱<span>👍</span><span>💬</span><span>🔔</span><span>🌐</span></div></div></section>
-
-<section class="s"><span class="tag">DÀN Ý</span><h2>Nội dung bài thuyết trình</h2><div class="core">🌐 Mạng xã hội</div>
-<div class="mm"><div class="c" style="--k:#0d9488"><b>1</b>Lợi ích</div><div class="c" style="--k:#ff6b57"><b>2</b>Tác hại</div><div class="c" style="--k:#f59e0b"><b>3</b>Kinh nghiệm cá nhân</div><div class="c" style="--k:#2563eb"><b>4</b>Giải pháp</div><div class="c" style="--k:#7c3aed"><b>5</b>Kết luận</div></div></section>
-
-<section class="s"><span class="tag">THỐNG KÊ</span><h2>Người dùng mạng xã hội tại Việt Nam</h2>
-<div class="kpi"><div class="c" style="--k:#2563eb"><b>72,7 triệu</b><span>người dùng MXH</span></div><div class="c" style="--k:#ff6b57"><b>~3 giờ/ngày</b><span>thời gian dùng trung bình</span></div><div class="c" style="--k:#0d9488"><b>2,192 tỷ USD</b><span>doanh thu quảng cáo MXH 2022 (↑12,7%)</span></div></div>
-<div class="bars"><h3>Tỷ lệ sử dụng (%)</h3>
-<div class="bar"><span>Dân số Việt Nam dùng mạng xã hội</span><b style="--w:73.3%">73,3%</b></div>
-<div class="bar"><span>Người dùng Internet 18–29 tuổi truy cập MXH hằng ngày</span><b style="--w:79%;--k:#ff6b57">79%</b></div></div>
-<p class="src">Nguồn số liệu: xem slide Tài liệu tham khảo</p></section>
-
-<section class="s"><span class="tag">LỢI ÍCH 1/2</span><h2>Học tập và kết nối</h2><div class="g">
-<div class="c"><div class="ic">📚</div><h3>Học tập &amp; giáo dục</h3><ul><li>Video, khóa học, tài liệu miễn phí khắp nơi</li><li>Nhóm học trực tuyến, học tập cộng tác</li><li>Giảng viên – sinh viên tương tác nhanh</li></ul></div>
-<div class="c" style="--k:#0d9488"><div class="ic">🤝</div><h3>Kết nối &amp; cộng đồng</h3><ul><li>Giữ liên lạc với bạn bè, gia đình mọi lúc</li><li>Mở rộng quan hệ, tham gia hội nhóm, CLB</li><li>Chia sẻ đam mê, văn hóa, sự kiện</li></ul></div></div></section>
-
-<section class="s"><span class="tag">LỢI ÍCH 2/2</span><h2>Kinh doanh và hoạt động xã hội</h2><div class="g">
-<div class="c" style="--k:#f59e0b"><div class="ic">🚀</div><h3>Kinh doanh – khởi nghiệp</h3><ul><li>Quảng bá sản phẩm, tiếp thị chi phí thấp</li><li>Bán hàng online, xây thương hiệu cá nhân</li><li>Doanh thu quảng cáo MXH Việt Nam 2022: 2,192 tỷ USD (↑12,7%)</li></ul></div>
-<div class="c" style="--k:#ff6b57"><div class="ic">❤️</div><h3>Hoạt động xã hội</h3><ul><li>Gây quỹ, cứu trợ thiên tai nhanh chóng</li><li>Lan tỏa phong trào: môi trường, tình nguyện</li><li>Thông tin cộng đồng tức thì</li></ul></div></div></section>
-
-<section class="s"><span class="tag" style="background:#ff6b57">TÁC HẠI 1/2</span><h2>Tin giả và bắt nạt trực tuyến</h2><div class="g">
-<div class="c" style="--k:#ff6b57"><div class="ic">⚠️</div><h3>Tin giả</h3><ul><li>Lan truyền nhanh, gây hoang mang dư luận</li><li>Ví dụ: đăng tin cháy nhà bịa đặt – bị phạt 7,5 triệu đồng</li><li>Mỗi cá nhân chịu trách nhiệm nội dung mình đăng</li></ul></div>
-<div class="c" style="--k:#7c3aed"><div class="ic">😞</div><h3>Bắt nạt online &amp; áp lực</h3><ul><li>Bình luận ác ý, quấy rối → stress, trầm cảm</li><li>UNICEF: nạn nhân dễ tự ti, bỏ học, học kém</li><li>Khoe thành tích khiến người xem so sánh, tự ti</li></ul></div></div></section>
-
-<section class="s"><span class="tag" style="background:#ff6b57">TÁC HẠI 2/2</span><h2>Nghiện và an toàn thông tin</h2><div class="g">
-<div class="c" style="--k:#f59e0b"><div class="ic">⏳</div><h3>Nghiện &amp; lãng phí thời gian</h3>
-<div class="bar"><span>Thiếu niên dùng MXH &gt;10 giờ/ngày</span><b style="--w:23.5%;--k:#f59e0b">4,7%</b></div>
-<div class="bar"><span>Người trẻ cố ngừng dùng nhưng không được</span><b style="--w:84%;--k:#f59e0b">16,8%</b></div>
-<div class="bar"><span>Lo lắng khi không được dùng</span><b style="--w:57.5%;--k:#f59e0b">11,5%</b></div></div>
-<div class="c"><div class="ic">🔒</div><h3>An toàn thông tin</h3><ul><li>Lộ thông tin cá nhân, giả mạo tài khoản</li><li>Lừa đảo qua link lạ, "tặng thưởng" giả, mã độc</li><li>Mất tiền, mất dữ liệu ngay trên điện thoại</li></ul></div></div>
-<p class="src">Thang thanh: 0–20%. Nguồn: xem slide Tài liệu tham khảo</p></section>
-
-<section class="s"><span class="tag" style="background:#f59e0b">KINH NGHIỆM CÁ NHÂN</span><h2>Hai mặt từ trải nghiệm thực tế</h2><div class="g">
-<div class="c" style="--k:#0d9488"><div class="ic">😊</div><h3>Tích cực</h3><ul><li>Lập nhóm Facebook lớp để chia sẻ tài liệu, giải bài tập chung</li><li>Học nhóm hiệu quả hơn, có thêm bạn cùng chí hướng</li></ul></div>
-<div class="c" style="--k:#ff6b57"><div class="ic">😟</div><h3>Tiêu cực</h3><ul><li>Stress khi liên tục thấy bạn bè "khoe" thành tích</li><li>Suýt bị lừa bởi tin giả và người lạ nhờ làm bài hộ</li></ul></div></div>
-<div class="lesson">💡 Bài học: tỉnh táo trước thông tin – quản lý thời gian – kiểm soát nội dung mình chia sẻ</div>
-<p class="src">Ví dụ mẫu – hãy thay bằng trải nghiệm thật của bạn.</p></section>
-
-<section class="s"><span class="tag">GIẢI PHÁP</span><h2>Sử dụng mạng xã hội có trách nhiệm</h2><div class="g" style="--n:4">
-<div class="c" style="--k:#2563eb"><div class="ic">⏰</div><h3>Quản lý thời gian</h3><p>Đặt giới hạn, hẹn giờ; ưu tiên sinh hoạt ngoài đời thực</p></div>
-<div class="c" style="--k:#0d9488"><div class="ic">🔍</div><h3>Chọn lọc thông tin</h3><p>Kiểm tra nguồn, không chia sẻ tin chưa xác thực</p></div>
-<div class="c" style="--k:#7c3aed"><div class="ic">🔒</div><h3>Bảo mật cá nhân</h3><p>Chỉnh quyền riêng tư, mật khẩu mạnh, cảnh giác link lạ</p></div>
-<div class="c" style="--k:#f59e0b"><div class="ic">🌱</div><h3>Nội dung tích cực</h3><p>Lan tỏa thông điệp tốt, tình nguyện, sáng tạo</p></div></div></section>
-
-<section class="s"><span class="tag">TƯƠNG TÁC</span><h2>Thảo luận cùng khán giả</h2><div class="g" style="align-content:center;gap:34px">
-<div class="q" style="--k:#2563eb"><b>1</b>Bạn đã bao giờ gặp tin giả trên MXH? Làm sao nhận ra?</div>
-<div class="q" style="--k:#0d9488"><b>2</b>Bạn đã dùng MXH để học tập hay lập nhóm học chưa? Kết quả ra sao?</div>
-<div class="q" style="--k:#f59e0b"><b>3</b>Làm sao cân bằng giữa học tập và dùng mạng xã hội?</div>
-<div class="q" style="--k:#ff6b57"><b>4</b>Vấn đề nào ảnh hưởng nhiều nhất đến bạn và xã hội?</div></div></section>
-
-<section class="s"><span class="tag" style="background:#7c3aed">KẾT LUẬN</span><div class="big">Mạng xã hội là <em>con dao hai lưỡi</em>: hữu ích nếu dùng đúng cách.</div>
-<div class="pills"><span>⏰ Giới hạn thời gian</span><span>🔍 Kiểm chứng trước khi chia sẻ</span><span>🔒 Bảo vệ quyền riêng tư</span><span>🌱 Lan tỏa điều tích cực</span></div>
-<div class="cta">Hãy là người dùng tỉnh táo – bắt đầu từ hôm nay!</div><div class="cta" style="color:#ff6b57;margin-top:14px">Cảm ơn các bạn đã lắng nghe 🙏</div></section>
-
-<section class="s"><span class="tag">NGUỒN</span><h2>Tài liệu tham khảo</h2><ul class="refs">
-<li>UNICEF (2021) – [bổ sung tên báo cáo / đường dẫn]</li>
-<li>Tạp chí Công Thương (2021) – [bổ sung tên bài / đường dẫn]</li>
-<li>DataReportal (2024) – Digital 2024: Vietnam – [bổ sung đường dẫn]</li>
-<li>Báo Tiền Phong (2025) – [bổ sung tên bài / đường dẫn]</li></ul></section>
-
-</div>
-
-<div id="hb"><button id="hp" title="Kết nối điện thoại (R)">📱</button><button id="hf" title="Toàn màn hình (F)">⛶</button></div>
-<div id="pair" class="open"><b>📱 Điều khiển bằng điện thoại</b><div id="qr"></div><span>Mã ghép nối</span><strong id="code">----</strong><div id="url"></div><span id="st">Đang tạo kết nối…</span></div>
+<div id="stage"></div>
+<div id="hb"><button id="hp" title="Điều khiển bằng điện thoại (R) – tùy chọn">📱</button><button id="hf" title="Toàn màn hình (F)">⛶</button></div>
+<div id="pair"><b>📱 Điều khiển bằng điện thoại</b><small>Tùy chọn. Mặc định tắt và không dùng mạng – bài vẫn chạy bằng bàn phím (← → Space, F).</small><button id="pon">Bật điều khiển</button><div id="pb" hidden><div id="qr"></div><span>Mã ghép nối</span><strong id="code">----</strong><div id="url"></div><span id="st">Đang tải…</span><button id="poff">Tắt</button></div></div>
 <div id="ptr" hidden></div><div id="num"></div>
-
 <main id="rc">
 <div><h1>Điều khiển trình chiếu</h1><small id="rs">Chưa kết nối</small> · <small id="rn"></small></div>
 <div id="jn"><input id="ji" inputmode="numeric" maxlength="4" placeholder="Nhập mã 4 số"><button id="jb">Nối</button></div>
@@ -153,15 +105,39 @@ footer{position:fixed;left:0;right:0;bottom:0;height:18px;line-height:18px;text-
 <div class="tools"><button id="fl">Cầm: nằm</button><button id="rcn">Căn giữa</button><input id="sn" type="range" min=".5" max="4" step=".1" value="1.6" aria-label="Độ nhạy"></div>
 </main>
 <footer>created by bao - part of T26R - hosted by github</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
-const $=s=>document.querySelector(s),S=[...document.querySelectorAll('.s')],P='t26r-';
-let cur=0,peer,conn;
-const RC=/^#remote/.test(location.hash);
+const $=s=>document.querySelector(s),P='t26r-',RC=/^#remote/.test(location.hash);
+const load=u=>new Promise((r,j)=>{const s=document.createElement('script');s.src=u;s.onload=r;s.onerror=j;document.head.appendChild(s)});
+const libs=async()=>{window.Peer||await load('https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js');window.qrcode||await load('https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js').catch(()=>{})};
+let S=[],cur=0,peer,conn;
 if(RC)document.body.classList.add('rc');
-
+/* ---------- nội dung slide ---------- */
+const im=(n,c='',x='')=>`<figure class="${x}"><img src="img/${n}.jpg" alt="${c}">${c?`<figcaption>${c}</figcaption>`:''}</figure>`;
+const ul=a=>'<ul>'+a.map(t=>`<li>${t}</li>`).join('')+'</ul>';
+const bar=(t,w,v)=>`<div class="bar"><span>${t}</span><b style="--w:${w}%">${v}</b></div>`;
+const st=(b,t)=>`<div class="st"><b>${b}</b><span>${t}</span></div>`;
+const sp=(l,i,k)=>`<div class="sp" style="--k:${k||'#2563eb'}"><div>${l}</div><div class="im n${i.length}">${i.map(a=>im(...a)).join('')}</div></div>`;
+const sec=(t,h,b,c)=>`<section class="s"><span class="tag" style="background:${c||'#2563eb'}">${t}</span><h2>${h}</h2>${b}</section>`;
+const D=[
+`<section class="s"><div class="hero"><div><span class="tag">THUYẾT TRÌNH</span><h1>Mạng xã hội:<br><em>Lợi ích</em> và <em>thách thức</em></h1><p>Dành cho học sinh – sinh viên</p><p>Người thuyết trình: <b id="who">[Tên của bạn]</b></p></div><div class="pic">${im(1)}</div></div></section>`,
+sec('MỞ ĐẦU','Một ngày bạn dùng mạng xã hội bao lâu?',sp(`<div class="qt">Một tiếng? Hai tiếng? Hay nhiều hơn?</div>`+ul(['Facebook, TikTok, Instagram, YouTube đã thành thói quen','Dùng để giải trí, cập nhật tin tức, trò chuyện, học tập','Bên cạnh lợi ích: nghiện, tin giả, bắt nạt, lừa đảo, lộ quyền riêng tư','Chúng ta đang tận dụng nó – hay đang bị nó chi phối?']),[[2]],'#2563eb')),
+sec('PHẦN 2 · KHÁI NIỆM','Mạng xã hội là gì?',sp(ul(['Nền tảng trực tuyến: tạo tài khoản, kết nối, chia sẻ nội dung','Trao đổi thông tin, tham gia cộng đồng cùng sở thích','Thông tin lan nhanh, kết nối vượt mọi khoảng cách'])+'<div class="chips"><span>Facebook · Zalo: kết nối, trao đổi</span><span>TikTok · YouTube: video</span><span>Instagram: hình ảnh, phong cách sống</span></div>',[[3,'Hệ sinh thái Meta']])),
+sec('THỐNG KÊ','Người dùng mạng xã hội tại Việt Nam',`<div class="kpi"><div class="c" style="--k:#2563eb"><b>72,7 triệu</b><span>người dùng MXH</span></div><div class="c" style="--k:#ff6b57"><b>~3 giờ/ngày</b><span>thời gian dùng trung bình</span></div><div class="c" style="--k:#0d9488"><b>2,192 tỷ USD</b><span>doanh thu quảng cáo MXH 2022 (↑12,7%)</span></div></div><div class="bars"><h3>Tỷ lệ sử dụng (%)</h3>${bar('Dân số Việt Nam dùng mạng xã hội',73.3,'73,3%')}${bar('Người dùng Internet 18–29 tuổi truy cập MXH hằng ngày',79,'79%')}</div><p class="src">Nguồn số liệu: xem slide Tài liệu tham khảo</p>`),
+sec('PHẦN 3 · LỢI ÍCH 1/2','Học tập và kết nối',sp(ul(['Video, bài giảng, tài liệu và nhóm học trực tuyến','Giữ liên lạc với bạn bè, gia đình dù ở xa – nhất là khi học, làm việc xa nhà','Tham gia cộng đồng cùng sở thích: âm nhạc, thể thao, công nghệ, học thuật']),[[8,'Học nhóm trực tuyến'],[7,'Giảng bài qua video']],'#0d9488'),'#0d9488'),
+sec('PHẦN 3 · LỢI ÍCH 2/2','Sáng tạo và cơ hội nghề nghiệp',sp(ul(['Thể hiện ý tưởng, chia sẻ sản phẩm sáng tạo','Rèn kỹ năng: làm nội dung, thiết kế, dựng video, thương hiệu cá nhân','Cá nhân, doanh nghiệp quảng bá sản phẩm, tìm khách hàng','Sinh viên: tìm thực tập, việc làm, phát triển dự án']),[[4,'Sáng tạo nội dung'],[10,'Làm nội dung chuyên nghiệp'],[13,'Livestream bán hàng'],[16,'Quay giới thiệu sản phẩm']],'#f59e0b'),'#f59e0b'),
+sec('PHẦN 4 · GIÁ TRỊ XÃ HỘI','Lan tỏa hoạt động cộng đồng',sp(ul(['Chiến dịch thiện nguyện, hiến máu, hỗ trợ người khó khăn tiếp cận nhiều người hơn','Một thông tin đúng lúc kết nối người cần giúp với người sẵn sàng giúp','Môi trường phát triển cho nhà sáng tạo trẻ và doanh nghiệp nhỏ']),[[5,'Thiện nguyện qua MXH'],[9,'Jollibee: mỗi ảnh góp 1.000đ'],[12,'MB × WeConnect 2024'],[15,'Chiến dịch tặng gạo']],'#ff6b57'),'#ff6b57'),
+sec('PHẦN 4 · GIÁO DỤC SỐ','Chuyển đổi số mở thêm cơ hội học tập',sp(ul(['UNICEF Việt Nam: các chương trình giáo dục số nâng năng lực giáo viên, mở rộng cơ hội và khả năng tiếp cận giáo dục','Lưu ý: thành tựu đến từ công nghệ số nói chung, không phải riêng mạng xã hội','Mạng xã hội là một công cụ giúp những giá trị tích cực lan tỏa rộng hơn']),[[11,'Học với thiết bị số'],[14,'Lớp học số'],[17,'Học lập trình']],'#2563eb')),
+sec('PHẦN 5 · TÁC HẠI 1/4','Nghiện và lãng phí thời gian',sp(ul(['Thiếu kiểm soát → lãng phí thời gian, ảnh hưởng học tập, sức khỏe'])+bar('Thiếu niên dùng MXH &gt;10 giờ/ngày',23.5,'4,7%')+bar('Người trẻ cố ngừng dùng nhưng không được',84,'16,8%')+bar('Lo lắng khi không được dùng',57.5,'11,5%')+'<p class="src">Thang thanh: 0–20%. Nguồn: xem slide Tài liệu tham khảo</p>',[[18,'Lướt điện thoại đêm khuya'],[25,'Kiểm tra thời gian sử dụng']],'#f59e0b'),'#ff6b57'),
+sec('PHẦN 5 · TÁC HẠI 2/4','Tin giả và thông tin sai lệch',sp(ul(['Lan truyền rất nhanh, gây hoang mang dư luận','Bài giật gân, câu view, thiếu kiểm chứng','Ví dụ: đăng tin cháy nhà bịa đặt – bị phạt 7,5 triệu đồng','Mỗi người chịu trách nhiệm với nội dung mình đăng và chia sẻ']),[[22,'Tin giả']],'#ff6b57'),'#ff6b57'),
+sec('PHẦN 5 · TÁC HẠI 3/4','Bắt nạt trực tuyến',sp(st('1/5','trẻ em là nạn nhân của bắt nạt trực tuyến (UNICEF Việt Nam)')+ul(['Lời xúc phạm, chế giễu, công kích, lan truyền hình ảnh làm tổn thương','Không dừng lại khi rời trường: theo bạn qua tin nhắn, bình luận','Một câu “đùa” có thể để lại hậu quả tâm lý lớn']),[[19,'Bắt nạt qua mạng']],'#7c3aed'),'#ff6b57'),
+sec('PHẦN 5 · TÁC HẠI 4/4','Lừa đảo và quyền riêng tư',sp(st('&gt;80%','trong 1.149 sinh viên Hà Nội từng gặp ít nhất một nguy cơ mất an toàn trên mạng (nghiên cứu 2025)')+ul(['Số điện thoại, địa chỉ, trường, hình ảnh bị thu thập, kết hợp, dùng sai mục đích','Giả mạo tài khoản, lừa chuyển tiền, chiếm đoạt tài khoản']),[[20,'Dữ liệu bị đánh cắp'],[23,'Thông tin cá nhân bị lộ']],'#2563eb'),'#ff6b57'),
+sec('KINH NGHIỆM CÁ NHÂN 1/2','Email đe dọa – ví dụ minh họa (nội dung giả định)',`<div class="sp" style="grid-template-columns:.78fr 1.22fr"><div class="im n1">${im(21,'Ảnh minh họa – đã che thông tin','ct')}</div><div class="tr"><p><b>1. Mở đầu:</b> “Sắp đến Giáng sinh và tôi sắp [tự làm hại] bản thân. Trước đó tôi sẽ phá bĩnh Giáng sinh của các người – đây không phải dox vì chính các người đã tự để lộ.”</p><p><b>2. Nạn nhân A:</b> tên, có thể là em nhỏ trong nhà, trường học – [đã che].</p><p><b>3. Mục tiêu chính:</b> “[Bạn] là lý do và là mục tiêu của tôi”: Facebook, Gmail, trường, nơi ở (“50/50” = chưa chắc chắn) – [đã che].</p><p><b>4. Cách thu thập:</b> “Tôi biết hết vì bạn là fan cuồng (simp) của [A]; [A] dại dột đưa Facebook; tôi nhận rất nhiều ảnh từ bạn cùng lớp của cô ấy, cả chỗ bạn từng bình luận.”</p><p><b>5. Kết:</b> “Sau 6 giờ nữa tôi sẽ [đã che]” + dãy biểu tượng giận dữ.</p><p><b>⚠️ Dấu hiệu nguy hiểm:</b> đe dọa + đếm ngược + gom thông tin cá nhân + đổ lỗi.</p></div></div>`,'#f59e0b'),
+sec('KINH NGHIỆM CÁ NHÂN 2/2','Gặp tình huống như vậy nên làm gì?',sp(ul(['Giữ lại bằng chứng, không phát tán thêm thông tin cá nhân','Báo cáo nội dung cho nền tảng','Báo người lớn đáng tin cậy hoặc cơ quan có trách nhiệm khi có nguy cơ mất an toàn (111 – bảo vệ trẻ em, 113 – công an)','Lời đe dọa tự làm hại hay làm hại người khác không phải trò đùa'])+'<div class="lesson" style="font-size:23px">💡 Đừng đánh đổi quyền riêng tư và sự an toàn chỉ để đổi lấy sự tiện lợi.</div>',[[24,'Rủi ro nằm trong thông tin vô tình để lộ']],'#f59e0b'),'#f59e0b'),
+sec('GIẢI PHÁP','Sử dụng mạng xã hội có trách nhiệm',`<div class="g g4" style="--n:4">${[[27,'Chọn lọc nội dung','Kiểm chứng nguồn, chọn nội dung phù hợp','#0d9488'],[25,'Kiểm soát thời gian','Đặt giới hạn sử dụng, hẹn giờ','#f59e0b'],[26,'Bảo vệ thông tin','Quyền riêng tư, mật khẩu mạnh, cảnh giác link lạ','#7c3aed'],[6,'Chịu trách nhiệm','Cân nhắc trước khi đăng, chia sẻ, bình luận','#2563eb']].map(([n,h,t,k])=>`<div class="c" style="--k:${k}">${im(n)}<h3>${h}</h3><p>${t}</p></div>`).join('')}</div>`),
+sec('TƯƠNG TÁC','Thảo luận cùng khán giả',`<div class="g" style="align-content:center;gap:34px"><div class="q" style="--k:#2563eb"><b>1</b>Một ngày bạn dùng mạng xã hội khoảng bao lâu?</div><div class="q" style="--k:#0d9488"><b>2</b>Bạn đã bao giờ gặp tin giả? Bạn kiểm chứng thế nào?</div><div class="q" style="--k:#f59e0b"><b>3</b>Làm sao cân bằng giữa học tập và mạng xã hội?</div><div class="q" style="--k:#ff6b57"><b>4</b>Bạn sẽ làm gì khi gặp tin nhắn đe dọa hoặc nghi lừa đảo?</div></div>`),
+sec('KẾT LUẬN','Mạng xã hội là công cụ có hai mặt',`<div class="g"><div class="c" style="--k:#0d9488"><h3>✅ Một mặt</h3><p>Học tập, kết nối, sáng tạo, tiếp cận tri thức, mở ra nhiều cơ hội phát triển.</p></div><div class="c" style="--k:#ff6b57"><h3>⚠️ Mặt khác</h3><p>Nếu thiếu kiểm soát: lãng phí thời gian, ảnh hưởng tinh thần, tin giả, bắt nạt, lừa đảo, lộ quyền riêng tư.</p></div></div><div class="lesson">“Hãy làm chủ mạng xã hội, đừng để mạng xã hội làm chủ chúng ta.”</div><div class="cta" style="color:#ff6b57">Cảm ơn thầy cô và các bạn đã lắng nghe! 🙏</div>`,'#7c3aed'),
+sec('NGUỒN','Tài liệu tham khảo và nguồn ảnh',`<ul class="refs" style="columns:2;column-gap:40px"><li>UNICEF Việt Nam – bắt nạt trực tuyến, giáo dục số [bổ sung link]</li><li>Nghiên cứu an toàn mạng của sinh viên Hà Nội (2025) [bổ sung link]</li><li>DataReportal (2024) [bổ sung link]</li><li>Báo Tiền Phong (2025) [bổ sung link]</li><li>Tạp chí Công Thương (2021) [bổ sung link]</li><li>Ảnh: Dân trí, Meta, Jollibee Vietnam, MB × WeConnect, Thế Giới Di Động – Điện máy XANH (Facebook) và ảnh minh họa khác [ghi nguồn]</li></ul>`)
+];
 /* ---------- máy chiếu ---------- */
 function fit(){const k=Math.min(innerWidth/1280,(innerHeight-18)/720);$('#stage').style.transform=`translate(${(innerWidth-1280*k)/2}px,${(innerHeight-18-720*k)/2}px) scale(${k})`}
 function show(i){cur=Math.max(0,Math.min(S.length-1,i));S.forEach((e,j)=>e.classList.toggle('on',j==cur));$('#bar').style.width=(cur+1)/S.length*100+'%';$('#num').textContent=(cur+1)+' / '+S.length;conn&&conn.open&&conn.send({t:'i',i:cur+1,n:S.length})}
@@ -180,16 +156,19 @@ function host(){
       else if(d.t==='m'){$('#ptr').style.left=d.x*100+'%';$('#ptr').style.top=d.y*(innerHeight-18)/innerHeight*100+'%'}
       else if(d.t==='s')$('#ptr').hidden=!d.on});
     c.on('close',()=>{$('#st').textContent='Mất kết nối – đang chờ lại';$('#ptr').hidden=true;$('#pair').classList.add('open')})})}
+
+async function pon(){$('#pon').hidden=true;$('#pb').hidden=false;$('#st').textContent='Đang tải…';try{await libs()}catch(e){$('#st').textContent='Cần internet để bật';$('#pon').hidden=false;return}host()}
+function poff(){peer&&peer.destroy();peer=conn=null;$('#ptr').hidden=true;$('#pb').hidden=true;$('#pon').hidden=false;$('#pair').classList.remove('open')}
+function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
 if(!RC){
-  fit();show(0);addEventListener('resize',fit);host();
+  $('#stage').innerHTML=D.join('');S=[...document.querySelectorAll('.s')];
+  fit();show(0);addEventListener('resize',fit);
   addEventListener('keydown',e=>{
     if(['ArrowRight','PageDown',' '].includes(e.key))show(cur+1);
     else if(['ArrowLeft','PageUp'].includes(e.key))show(cur-1);
     else if(e.key==='f'||e.key==='F')fs();else if(e.key==='r'||e.key==='R')$('#pair').classList.toggle('open')});
-  $('#hp').onclick=()=>$('#pair').classList.toggle('open');$('#hf').onclick=fs;
-  function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+  $('#hp').onclick=()=>$('#pair').classList.toggle('open');$('#hf').onclick=fs;$('#pon').onclick=pon;$('#poff').onclick=poff;
 }
-
 /* ---------- điện thoại ---------- */
 function remote(){
   const send=m=>conn&&conn.open&&conn.send(m),buzz=()=>navigator.vibrate&&navigator.vibrate(12);
@@ -226,6 +205,7 @@ function remote(){
   pad.onpointerup=pad.onpointercancel=()=>{pointing=false;pad.classList.remove('hot');send({t:'s',on:0})};
   pad.oncontextmenu=e=>e.preventDefault();
 }
-if(RC)remote();
+
+if(RC)libs().then(remote).catch(()=>{$('#rs').textContent='Không tải được thư viện – cần internet'});
 </script>
 </body></html>
