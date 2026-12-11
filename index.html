@@ -44,7 +44,7 @@ h1 em{font-style:normal;color:var(--b)}h1 em+em{color:var(--c)}
 .bars h3{font-size:24px;margin-bottom:8px}
 .bar{margin:10px 0}.bar span{font-size:20px;color:#334155}
 .bar b{display:block;height:40px;border-radius:12px;width:var(--w);background:linear-gradient(90deg,var(--k,var(--b)),#38bdf8);color:#fff;font-size:22px;line-height:40px;padding-left:14px;margin-top:4px;min-width:84px}
-.s.on .bar b{animation:grow 1.1s ease}
+.bar.v b{animation:grow 1.1s ease}
 .c .bar span{font-size:19px}.c .bar b{height:34px;line-height:34px;font-size:19px}
 /* misc */
 .lesson{background:var(--ink);color:#fff;border-radius:20px;padding:18px 28px;font-size:26px;margin-top:20px}
@@ -92,11 +92,11 @@ figure.ct{background:#0b0d12}figure.ct img{object-fit:contain}
 #pair{font-size:13px}#pair small{display:block;color:#64748b;margin:6px 0 10px}#pair button{border:0;border-radius:12px;background:#2563eb;color:#fff;padding:9px 16px;font-size:15px;cursor:pointer;margin-top:8px}#pair #poff{background:#e2e8f0;color:#334155}
 
 .cr{background:#000!important;padding:0}.cr::after{display:none!important}
-.tx{position:absolute!important;left:0;right:0;top:61%;text-align:center;font-family:Arial,Helvetica,sans-serif;color:#fff;opacity:0;transition:opacity .7s;text-shadow:0 0 8px #fff5}
+.tx{position:absolute!important;left:0;right:0;top:61%;text-align:center;font-family:Arial,Helvetica,sans-serif;color:#fff;opacity:0;transition:opacity .45s;text-shadow:0 0 8px #fff5}
 .tx small{display:block;font-size:34px;font-weight:700;letter-spacing:.02em;margin-bottom:4px}.tx b{display:block;font-size:64px;font-weight:700}
 html.credit,html.credit body{background:#000}.credit footer,.credit #num{color:#666}
 .rf{columns:2;column-gap:36px;list-style:none}.rf li{break-inside:avoid;margin:0 0 14px;font-size:21px;line-height:1.3}.rf b{display:block}.rf a{font-size:13.5px;color:#2563eb;word-break:break-all;text-decoration:none}
-</style></head>
+.f{opacity:0;transform:translateY(16px);transition:opacity .45s,transform .45s}.f.v{opacity:1;transform:none}</style></head>
 <body>
 <div id="bar"></div>
 <div id="stage"></div>
@@ -107,8 +107,8 @@ html.credit,html.credit body{background:#000}.credit footer,.credit #num{color:#
 <div><h1>Điều khiển trình chiếu</h1><small id="rs">Chưa kết nối</small> · <small id="rn"></small></div>
 <div id="jn"><input id="ji" inputmode="numeric" maxlength="4" placeholder="Nhập mã 4 số"><button id="jb">Nối</button></div>
 <div class="row"><button class="nb" id="pv">←</button><button class="nb" id="nx">→</button></div>
-<div id="pad">Giữ để dùng con trỏ<br>(nghiêng / xoay điện thoại)</div>
-<div class="tools"><button id="fl">Cầm: nằm</button><button id="rcn">Căn giữa</button><input id="sn" type="range" min=".5" max="4" step=".1" value="1.6" aria-label="Độ nhạy"></div>
+<div id="pad">Giữ để dùng con trỏ<br>nghiêng điện thoại: trái · phải · lên · xuống</div>
+<div class="tools"><button id="rcn">Căn giữa</button><input id="sn" type="range" min=".5" max="4" step=".1" value="1.6" aria-label="Độ nhạy"></div>
 </main>
 <footer>created by bao - part of T26R - hosted by github</footer>
 <script>
@@ -145,16 +145,21 @@ sec('KẾT LUẬN','Mạng xã hội là công cụ có hai mặt',`<div class="
 sec('NGUỒN','Tài liệu tham khảo',`<ul class="rf"><li><b>1. Scientific Reports (2025)</b><a href="https://www.nature.com/articles/s41598-025-19175-4" target="_blank" rel="noopener">https://www.nature.com/articles/s41598-025-19175-4</a></li><li><b>2. Đặng Vân Trang (2025)</b><a href="https://vjol.info.vn/halong/vi/article/view/127900/" target="_blank" rel="noopener">https://vjol.info.vn/halong/vi/article/view/127900/</a></li><li><b>3. UNICEF – Cyberbullying</b><a href="https://www.unicef.org/vietnam/press-releases/cyberbullying-digital-world-may-be-virtual-harm-children-real" target="_blank" rel="noopener">https://www.unicef.org/vietnam/press-releases/cyberbullying-digital-world-may-be-virtual-harm-children-real</a></li><li><b>4. UNICEF – Online child protection</b><a href="https://www.unicef.org/vietnam/press-releases/viet-nam-strives-build-safer-digital-environment-protect-children-online" target="_blank" rel="noopener">https://www.unicef.org/vietnam/press-releases/viet-nam-strives-build-safer-digital-environment-protect-children-online</a></li><li><b>5. UNESCO – Digital transformation in education</b><a href="https://www.unesco.org/sdg4education2030/en/knowledge-hub/advancing-equitable-and-inclusive-digital-transformation-education-viet-nam" target="_blank" rel="noopener">https://www.unesco.org/sdg4education2030/en/knowledge-hub/advancing-equitable-and-inclusive-digital-transformation-education-viet-nam</a></li><li><b>6. UNICEF – A New Window to Learning</b><a href="https://www.unicef.org/vietnam/stories/new-window-learning" target="_blank" rel="noopener">https://www.unicef.org/vietnam/stories/new-window-learning</a></li><li><b>7. UNICEF – AI in education</b><a href="https://www.unicef.org/vietnam/vi/nhung-cau-chuyen/unicef-tang-cuong-nang-luc-giao-vien-tri-tue-nhan-tao" target="_blank" rel="noopener">https://www.unicef.org/vietnam/vi/nhung-cau-chuyen/unicef-tang-cuong-nang-luc-giao-vien-tri-tue-nhan-tao</a></li></ul><p class="src">Số liệu khác: DataReportal (2024), Báo Tiền Phong (2025), Tạp chí Công Thương (2021) [bổ sung link]. Ảnh: Dân trí, Meta, Jollibee Vietnam, MB × WeConnect, Thế Giới Di Động – Điện máy XANH và ảnh minh họa khác [ghi nguồn].</p>`),
 `<section class="s cr"><div id="crt" class="tx"></div></section>`
 ];
-/* ---------- credit tự chạy ---------- */
+/* ---------- credit: mỗi lần bấm hiện một tên ---------- */
 const CR=[['Thực hiện bởi','Thế Bảo'],['Chỉ đạo thiết kế','Lã Ngọc Trường'],['Chỉ đạo thiết kế','Nguyễn Đức Tú'],['Tổng hợp nội dung','Vũ Gia Huy'],['Tổng hợp nội dung','Hoàng Văn Anh Tuấn'],['Kịch bản','Nguyễn Tuấn Đạt'],['Kịch bản','Đoàn Anh Khoa'],['Kiểm duyệt chất lượng','Đào Văn Đạt']];
-let crT=[];
-function credits(on){crT.forEach(clearTimeout);crT=[];const e=$('#crt');if(!e)return;e.style.opacity=0;if(!on)return;
-  CR.forEach(([r,n],i)=>{const t=1200+i*3600;
-    crT.push(setTimeout(()=>{e.innerHTML=`<small>${r}</small><b>${n}</b>`;e.style.opacity=1},t));
-    crT.push(setTimeout(()=>{e.style.opacity=0},t+2800))})}
+let cT;
+function cname(k){const e=$('#crt');clearTimeout(cT);e.style.opacity=0;if(k<1)return;cT=setTimeout(()=>{const[r,n]=CR[k-1];e.innerHTML=`<small>${r}</small><b>${n}</b>`;e.style.opacity=1},k>1?480:150)}
 /* ---------- máy chiếu ---------- */
 function fit(){const k=Math.min(innerWidth/1280,(innerHeight-18)/720);$('#stage').style.transform=`translate(${(innerWidth-1280*k)/2}px,${(innerHeight-18-720*k)/2}px) scale(${k})`}
-function show(i){cur=Math.max(0,Math.min(S.length-1,i));S.forEach((e,j)=>e.classList.toggle('on',j==cur));$('#bar').style.width=(cur+1)/S.length*100+'%';$('#num').textContent=(cur+1)+' / '+S.length;const c=S[cur].classList.contains('cr');document.documentElement.classList.toggle('credit',c);credits(c);conn&&conn.open&&conn.send({t:'i',i:cur+1,n:S.length})}
+const SEL='.sp li,.kpi .c,.g>.c,.chips span,.st,.bar,.tr p,.q,.lesson,.cta,.qt';
+let FR=[],k=0;
+const isCr=i=>S[i].classList.contains('cr'),cnt=i=>isCr(i)?CR.length:FR[i].length;
+function build(){FR=S.map(s=>[...s.querySelectorAll(SEL)]);FR.forEach(a=>a.forEach(e=>e.classList.add('f')))}
+function paint(){isCr(cur)?cname(k):FR[cur].forEach((e,j)=>e.classList.toggle('v',j<k))}
+function sync(){conn&&conn.open&&conn.send({t:'i',i:cur+1,n:S.length,k,m:cnt(cur)})}
+function show(i,full){cur=Math.max(0,Math.min(S.length-1,i));S.forEach((e,j)=>e.classList.toggle('on',j==cur));$('#bar').style.width=(cur+1)/S.length*100+'%';$('#num').textContent=(cur+1)+' / '+S.length;document.documentElement.classList.toggle('credit',isCr(cur));k=full?cnt(cur):0;paint();sync()}
+function next(){if(k<cnt(cur)){k++;paint();sync()}else if(cur<S.length-1)show(cur+1)}
+function prev(){if(k>0){k--;paint();sync()}else if(cur>0)show(cur-1,true)}
 function qr(u){try{const q=qrcode(0,'M');q.addData(u);q.make();$('#qr').innerHTML=q.createSvgTag(5,0)}catch(e){}}
 function host(){
   const code=String(1000+Math.floor(Math.random()*9000));
@@ -164,9 +169,9 @@ function host(){
   peer.on('disconnected',()=>peer.reconnect());
   peer.on('connection',c=>{
     conn&&conn.close();conn=c;
-    c.on('open',()=>{$('#st').textContent='✅ Đã kết nối';$('#pair').classList.remove('open');show(cur)});
+    c.on('open',()=>{$('#st').textContent='✅ Đã kết nối';$('#pair').classList.remove('open');sync()});
     c.on('data',d=>{
-      if(d.t==='n')show(cur+1);else if(d.t==='p')show(cur-1);
+      if(d.t==='n')next();else if(d.t==='p')prev();
       else if(d.t==='m'){$('#ptr').style.left=d.x*100+'%';$('#ptr').style.top=d.y*(innerHeight-18)/innerHeight*100+'%'}
       else if(d.t==='s')$('#ptr').hidden=!d.on});
     c.on('close',()=>{$('#st').textContent='Mất kết nối – đang chờ lại';$('#ptr').hidden=true;$('#pair').classList.add('open')})})}
@@ -176,10 +181,10 @@ function poff(){peer&&peer.destroy();peer=conn=null;$('#ptr').hidden=true;$('#pb
 function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
 if(!RC){
   $('#stage').innerHTML=D.join('');S=[...document.querySelectorAll('.s')];
-  fit();show(0);addEventListener('resize',fit);
+  build();fit();show(0);addEventListener('resize',fit);$('#stage').onclick=e=>{if(!e.target.closest('a'))next()};
   addEventListener('keydown',e=>{
-    if(['ArrowRight','PageDown',' '].includes(e.key))show(cur+1);
-    else if(['ArrowLeft','PageUp'].includes(e.key))show(cur-1);
+    if(['ArrowRight','PageDown',' '].includes(e.key))next();
+    else if(['ArrowLeft','PageUp'].includes(e.key))prev();
     else if(e.key==='f'||e.key==='F')fs();else if(e.key==='r'||e.key==='R')$('#pair').classList.toggle('open')});
   $('#hp').onclick=()=>$('#pair').classList.toggle('open');$('#hf').onclick=fs;$('#pon').onclick=pon;$('#poff').onclick=poff;
 }
@@ -191,31 +196,35 @@ function remote(){
     code=c;$('#rs').textContent='Đang kết nối…';peer&&peer.destroy();peer=new Peer();
     peer.on('open',()=>{conn=peer.connect(P+c,{serialization:'json'});
       conn.on('open',()=>{$('#rs').textContent='✅ Đã kết nối ('+c+')';$('#jn').style.display='none';navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})});
-      conn.on('data',d=>{if(d.t==='i')$('#rn').textContent='Slide '+d.i+' / '+d.n});
+      conn.on('data',d=>{if(d.t==='i')$('#rn').textContent='Slide '+d.i+' / '+d.n+(d.m?' · ý '+d.k+'/'+d.m:'')});
       conn.on('close',()=>{$('#rs').textContent='Mất kết nối…';setTimeout(()=>connect(c),2000)})});
     peer.on('error',e=>{$('#rs').textContent='Chưa thấy máy chiếu ('+e.type+') – đang thử lại';setTimeout(()=>connect(c),3000)})}
   if(code)connect(code);else{$('#jn').style.display='flex';$('#jb').onclick=()=>{const v=$('#ji').value.trim();if(/^\d{4}$/.test(v))connect(v)}}
   $('#pv').onclick=()=>{send({t:'p'});buzz()};$('#nx').onclick=()=>{send({t:'n'});buzz()};
-  $('#fl').onclick=e=>{flat=!flat;e.target.textContent='Cầm: '+(flat?'nằm':'đứng')};
-  $('#rcn').onclick=()=>{px=py=.5;send({t:'m',x:px,y:py})};
+    $('#rcn').onclick=()=>{px=py=.5;send({t:'m',x:px,y:py})};
   $('#sn').oninput=e=>sens=+e.target.value;
   async function sensors(){
     if(ok)return true;
     try{if(window.DeviceMotionEvent&&DeviceMotionEvent.requestPermission&&await DeviceMotionEvent.requestPermission()!=='granted')return false}catch(e){return false}
     addEventListener('devicemotion',mv);return ok=true}
-  /* con quay (rotationRate, độ/giây) -> con trỏ tương đối, giống chuột bay.
-     Gia tốc kế thuần tích phân 2 lần sẽ trôi rất nhanh nên dùng gyro. */
+  /* gia tốc kế: nghiêng điện thoại như đẩy cần điều khiển (trái/phải/lên/xuống), lấy tư thế lúc chạm làm điểm giữa */
+  const ios=/iP(hone|ad|od)/.test(navigator.userAgent),R=180/Math.PI,c01=v=>Math.max(0,Math.min(1,v));let a0=null,ax=0,ay=0,az=9.8;
+  const dz=d=>{const m=Math.abs(d)-5;return m>0?Math.sign(d)*Math.min(m,30)/30:0};
   function mv(e){
-    const r=e.rotationRate,n=performance.now();
-    if(!pointing||!r){last=n;return}
+    const g=e.accelerationIncludingGravity,n=performance.now();
+    if(!g||g.x==null)return;
+    ax+=(g.x-ax)*.3;ay+=(g.y-ay)*.3;az+=(g.z-az)*.3;
+    if(!pointing){last=n;return}
+    const r=Math.atan2(ios?ax:-ax,Math.hypot(ay,az))*R,p=Math.atan2(ay,az)*R;
+    if(!a0)a0=[r,p];
     const dt=Math.min((n-last)/1000,.05);last=n;
-    const yaw=flat?r.alpha:r.gamma;
-    px=Math.max(0,Math.min(1,px-(yaw||0)*dt*sens/55));
-    py=Math.max(0,Math.min(1,py-(r.beta||0)*dt*sens/31));
+    let dp=p-a0[1];dp-=360*Math.round(dp/360);
+    px=c01(px+dz(r-a0[0])*dt*sens*.9);
+    py=c01(py-dz(dp)*dt*sens*.9);
     if(n-ls>30){ls=n;send({t:'m',x:px,y:py})}}
   const pad=$('#pad');
   pad.onpointerdown=async e=>{pad.setPointerCapture(e.pointerId);if(!await sensors()){pad.textContent='Không có quyền cảm biến';return}
-    pointing=true;last=performance.now();pad.classList.add('hot');send({t:'m',x:px,y:py});send({t:'s',on:1})};
+    pointing=true;a0=null;last=performance.now();pad.classList.add('hot');send({t:'m',x:px,y:py});send({t:'s',on:1})};
   pad.onpointerup=pad.onpointercancel=()=>{pointing=false;pad.classList.remove('hot');send({t:'s',on:0})};
   pad.oncontextmenu=e=>e.preventDefault();
 }
