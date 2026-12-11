@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mạng xã hội: Lợi ích và thách thức</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--b:#2563eb;--c:#ff6b57;--t:#0d9488;--a:#f59e0b;--p:#7c3aed;--ink:#10213a}
+html,body{height:100%;overflow:hidden;font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#dbeafe}
+#stage{position:fixed;left:0;top:0;width:1280px;height:720px;transform-origin:0 0}
+.s{position:absolute;inset:0;display:none;flex-direction:column;padding:46px 72px 40px;background:linear-gradient(135deg,#f0f9ff,#fff 55%,#fff1ec);overflow:hidden}
+.s.on{display:flex;animation:in .45s ease}
+@keyframes in{from{opacity:0;transform:translateX(28px)}}
+@keyframes grow{from{width:0}}
+@keyframes fl{50%{transform:translateY(-14px)}}
+.s::after{content:"";position:absolute;right:-120px;top:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(#93c5fd99,transparent 70%)}
+.s>*{position:relative;z-index:1}
+.tag{align-self:flex-start;font-weight:700;font-size:15px;letter-spacing:.12em;padding:8px 16px;border-radius:99px;background:var(--b);color:#fff;margin-bottom:12px}
+h2{font-size:48px;line-height:1.1;margin-bottom:14px}
+.g{display:grid;grid-template-columns:repeat(var(--n,2),1fr);gap:26px;flex:1;margin-top:6px}
+.c{background:#fff;border-radius:26px;padding:26px 30px;box-shadow:0 12px 36px #1e3a8a1a;border-top:8px solid var(--k,var(--b))}
+.c .ic{font-size:58px;line-height:1}
+.c h3{font-size:31px;margin:8px 0 10px}
+.c li{font-size:24px;line-height:1.35;margin:9px 0 9px 22px}
+.c p{font-size:23px;line-height:1.4}
+.src{font-size:14px;color:#64748b;margin-top:10px}
+/* title */
+.hero{display:flex;align-items:center;justify-content:space-between;flex:1}
+h1{font-size:76px;line-height:1.08;margin:14px 0 18px}
+h1 em{font-style:normal;color:var(--b)}h1 em+em{color:var(--c)}
+.hero p{font-size:30px;color:#334155;margin-top:8px}
+.orb{position:relative;width:400px;height:400px;border-radius:50%;background:linear-gradient(145deg,#60a5fa,#a78bfa 55%,#fb7185);display:grid;place-items:center;font-size:150px;box-shadow:0 30px 70px #6366f155}
+.orb span{position:absolute;font-size:62px;background:#fff;border-radius:20px;padding:10px 14px;box-shadow:0 10px 24px #0002;animation:fl 3s ease-in-out infinite}
+.orb span:nth-child(1){left:-30px;top:50px}.orb span:nth-child(2){right:-20px;top:120px;animation-delay:.6s}.orb span:nth-child(3){left:10px;bottom:20px;animation-delay:1.2s}.orb span:nth-child(4){right:30px;bottom:-10px;animation-delay:1.8s}
+/* outline */
+.core{align-self:center;background:var(--b);color:#fff;font-size:34px;font-weight:700;padding:16px 40px;border-radius:99px;margin:6px 0 0;box-shadow:0 10px 28px #2563eb55}
+.core::after{content:"";position:absolute;left:50%;top:100%;width:3px;height:34px;background:#93c5fd}
+.mm{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:64px;flex:1;max-height:300px}
+.mm .c{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:30px;font-weight:700;padding:20px}
+.mm .c b{width:62px;height:62px;border-radius:50%;background:var(--k);color:#fff;display:grid;place-items:center;font-size:30px}
+/* stats */
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.kpi .c{text-align:center;padding:18px}.kpi b{display:block;font-size:50px;color:var(--k)}.kpi span{font-size:21px;color:#475569}
+.bars{background:#fff;border-radius:26px;padding:20px 30px;margin-top:22px;box-shadow:0 12px 36px #1e3a8a1a}
+.bars h3{font-size:24px;margin-bottom:8px}
+.bar{margin:10px 0}.bar span{font-size:20px;color:#334155}
+.bar b{display:block;height:40px;border-radius:12px;width:var(--w);background:linear-gradient(90deg,var(--k,var(--b)),#38bdf8);color:#fff;font-size:22px;line-height:40px;padding-left:14px;margin-top:4px;min-width:84px}
+.bar.v b{animation:grow 1.1s ease}
+.c .bar span{font-size:19px}.c .bar b{height:34px;line-height:34px;font-size:19px}
+/* misc */
+.lesson{background:var(--ink);color:#fff;border-radius:20px;padding:18px 28px;font-size:26px;margin-top:20px}
+.q{font-size:28px;line-height:1.35;display:flex;gap:18px;align-items:center}.q b{flex:none;width:58px;height:58px;border-radius:50%;background:var(--k);color:#fff;display:grid;place-items:center;font-size:28px}
+.big{font-size:54px;line-height:1.15;margin:6px 0 20px}.big em{font-style:normal;color:var(--c)}
+.pills{display:flex;gap:16px;flex-wrap:wrap}.pills span{background:#fff;border-radius:99px;padding:14px 26px;font-size:25px;font-weight:600;box-shadow:0 8px 22px #1e3a8a1a}
+.cta{margin-top:28px;font-size:34px;font-weight:700;color:var(--b)}
+.refs li{font-size:25px;line-height:1.5;margin:10px 0 10px 28px}
+/* chrome */
+#bar{position:fixed;left:0;top:0;height:4px;background:linear-gradient(90deg,var(--b),var(--c));transition:width .3s;z-index:9}
+footer{position:fixed;left:0;right:0;bottom:0;height:18px;line-height:18px;text-align:center;font-size:10px;color:#475569;z-index:9}
+#num{position:fixed;right:14px;bottom:20px;font-size:13px;color:#475569;z-index:9}
+#hb{position:fixed;right:12px;top:12px;z-index:20;display:flex;gap:8px}
+#hb button{border:0;border-radius:12px;background:#ffffffcc;font-size:20px;padding:6px 10px;cursor:pointer;opacity:.5}#hb button:hover{opacity:1}
+#pair{position:fixed;right:12px;top:58px;z-index:20;background:#fff;border-radius:18px;padding:16px;box-shadow:0 12px 40px #0003;width:250px;text-align:center;font-size:14px;display:none}
+#pair.open{display:block}#qr svg{width:170px;height:170px}
+#pair strong{font-size:30px;letter-spacing:.15em;display:block}#url{font-size:10px;word-break:break-all;color:#64748b}#st{display:block;margin-top:8px;font-weight:600}
+#ptr{position:fixed;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#ff2d2d;box-shadow:0 0 0 6px #ff2d2d55,0 0 24px 8px #ff2d2d88;z-index:30;pointer-events:none;transition:left .04s linear,top .04s linear}
+/* remote */
+#rc{position:fixed;inset:0 0 18px 0;display:none;flex-direction:column;gap:14px;padding:16px;background:#0f1117;color:#e6e9ef;z-index:40}
+.rc #rc{display:flex}.rc #stage,.rc #hb,.rc #pair,.rc #num,.rc #bar,.rc #ptr{display:none}.rc footer{color:#7b879a;z-index:50}
+#rc h1{font-size:22px;margin:0}#rc small{color:#9aa4b5;font-size:14px}
+.row{display:flex;gap:14px;flex:1}
+.nb{flex:1;border:0;border-radius:36px;background:#aec9ee;color:#23406b;font-size:56px;touch-action:manipulation}.nb:active{background:#8fb4e6}
+#pad{flex:.55;border-radius:36px;background:#2f3b4c;color:#9fb0c6;display:grid;place-items:center;font-size:20px;touch-action:none;user-select:none;-webkit-user-select:none;text-align:center;padding:10px}
+#pad.hot{background:#ef4444;color:#fff}
+.tools{display:flex;gap:10px;align-items:center;font-size:14px;color:#9aa4b5}
+.tools button{border:1px solid #3b4658;background:none;color:#cbd5e1;border-radius:12px;padding:8px 12px;font-size:14px}.tools input[type=range]{flex:1}
+#jn{display:none;gap:8px}#jn input{flex:1;font-size:22px;padding:10px;border-radius:12px;border:0}#jn button{font-size:20px;border-radius:12px;border:0;padding:0 18px}
+
+.sp{display:grid;grid-template-columns:1.05fr 1fr;gap:30px;flex:1;min-height:0}
+.sp ul{list-style:none}.sp li{font-size:25px;line-height:1.36;margin:11px 0;padding-left:30px;position:relative}
+.sp li::before{content:"●";position:absolute;left:0;top:7px;font-size:17px;color:var(--k)}
+.im{display:grid;gap:14px;min-height:0}.n1{grid-template-rows:1fr}.n2{grid-template-rows:1fr 1fr}.n3,.n4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}.n3 figure:first-child{grid-column:span 2}
+figure{position:relative;margin:0;min-height:0;border-radius:20px;overflow:hidden;box-shadow:0 10px 28px #1e3a8a26;background:#cbd5e1}
+figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+figcaption{position:absolute;left:0;right:0;bottom:0;padding:20px 12px 7px;font-size:14px;color:#fff;background:linear-gradient(transparent,#000b)}
+figure.ct{background:#0b0d12}figure.ct img{object-fit:contain}
+.pic{width:480px;height:430px}.pic figure{height:100%;border-radius:36px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.chips span{background:#fff;border-radius:99px;padding:9px 18px;font-size:20px;box-shadow:0 6px 16px #1e3a8a1a}
+.qt{font-size:40px;font-weight:800;line-height:1.2;color:var(--k);margin-bottom:6px}
+.st{background:#fff;border-radius:20px;padding:10px 22px;margin-bottom:8px;box-shadow:0 8px 24px #1e3a8a1a;display:flex;gap:18px;align-items:center}.st b{font-size:54px;color:var(--k)}.st span{font-size:21px;line-height:1.3}
+.tr{background:#fff;border-radius:22px;padding:12px 22px;box-shadow:0 12px 36px #1e3a8a1a;align-self:stretch;overflow:hidden}.tr p{font-size:18px;line-height:1.34;margin:6px 0}.tr b{color:#ff6b57}
+.c>figure{height:190px;margin:0 0 12px}.g4 h3{font-size:26px}.g4 p{font-size:21px}
+#pair{font-size:13px}#pair small{display:block;color:#64748b;margin:6px 0 10px}#pair button{border:0;border-radius:12px;background:#2563eb;color:#fff;padding:9px 16px;font-size:15px;cursor:pointer;margin-top:8px}#pair #poff{background:#e2e8f0;color:#334155}
+
+.cr{background:#000!important;padding:0}.cr::after{display:none!important}
+.cr.on{animation:none}
+.cr>canvas{position:absolute!important;inset:0;width:100%;height:100%;display:block}
+/* chuyển cảnh VHS: slide cuối -> credit */
+#tvc{position:absolute;left:0;top:0;width:1280px;height:720px;z-index:60;pointer-events:none}
+.gx{position:absolute;inset:0;z-index:55;pointer-events:none;overflow:hidden}
+.gs{position:absolute;inset:0;will-change:transform}
+html.credit,html.credit body{background:#000}.credit footer,.credit #num{color:#666}
+.rf{columns:2;column-gap:36px;list-style:none}.rf li{break-inside:avoid;margin:0 0 14px;font-size:21px;line-height:1.3}.rf b{display:block}.rf a{font-size:13.5px;color:#2563eb;word-break:break-all;text-decoration:none}
+.f{opacity:0;transform:translateY(16px);transition:opacity .45s,transform .45s}.f.v{opacity:1;transform:none}.mail{background:#17181c;border-radius:20px;color:#e8eaed;padding:12px 20px 12px;font-family:Roboto,Arial,Helvetica,sans-serif;font-size:14.5px;line-height:1.38;box-shadow:0 12px 36px #0006;overflow:hidden;align-self:start}
+.mh{display:flex;align-items:center;gap:12px;padding-bottom:9px;margin-bottom:9px;border-bottom:1px solid #2b2d33}.mh .av{width:38px;height:38px;border-radius:50%;background:#8b8e94;flex:none}.mh .nm{flex:1}.mh small{display:block;color:#9aa0a6}.mh .ic{font-size:18px;color:#bdc1c6;letter-spacing:10px}
+.mail p{margin:0 0 9px}.bx{display:inline-block;height:.95em;vertical-align:-.12em;background:#000;border-radius:2px;box-shadow:0 0 0 1px #3c4043}.mail .ang{letter-spacing:3px}.mail .cap{font-size:11px;color:#9aa0a6;margin:2px 0 0}
+</style></head>
+<body>
+<div id="bar"></div>
+<div id="stage"></div>
+<div id="hb"><button id="hp" title="Điều khiển bằng điện thoại (R) – tùy chọn">📱</button><button id="hf" title="Toàn màn hình (F)">⛶</button></div>
+<div id="pair"><b>📱 Điều khiển bằng điện thoại</b><small>Tùy chọn. Mặc định tắt và không dùng mạng – bài vẫn chạy bằng bàn phím (← → Space, F).</small><button id="pon">Bật điều khiển</button><div id="pb" hidden><div id="qr"></div><span>Mã ghép nối</span><strong id="code">----</strong><div id="url"></div><span id="st">Đang tải…</span><button id="poff">Tắt</button></div></div>
+<div id="ptr" hidden></div><div id="num"></div>
+<main id="rc">
+<div><h1>Điều khiển trình chiếu</h1><small id="rs">Chưa kết nối</small> · <small id="rn"></small></div>
+<div id="jn"><input id="ji" inputmode="numeric" maxlength="4" placeholder="Nhập mã 4 số"><button id="jb">Nối</button></div>
+<div class="row"><button class="nb" id="pv">←</button><button class="nb" id="nx">→</button></div>
+<div id="pad">Touchpad<br>chạm và kéo ngón tay để di chuyển con trỏ</div>
+<div class="tools"><button id="rcn">Căn giữa</button><input id="sn" type="range" min=".5" max="4" step=".1" value="1.6" aria-label="Độ nhạy"></div>
+</main>
+<footer>created by bao - part of T26R - hosted by github</footer>
+<script>
+const $=s=>document.querySelector(s),P='t26r-',RC=/^#remote/.test(location.hash);
+const load=u=>new Promise((r,j)=>{const s=document.createElement('script');s.src=u;s.onload=r;s.onerror=j;document.head.appendChild(s)});
+const libs=async()=>{window.Peer||await load('https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js');window.qrcode||await load('https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js').catch(()=>{})};
+let S=[],cur=0,peer,conn;
+if(RC)document.body.classList.add('rc');
+/* ---------- nội dung slide ---------- */
+const im=(n,c='',x='')=>`<figure class="${x}"><img src="img/${n}.jpg" alt="${c}">${c?`<figcaption>${c}</figcaption>`:''}</figure>`;
+const ul=a=>'<ul>'+a.map(t=>`<li>${t}</li>`).join('')+'</ul>';
+const bar=(t,w,v)=>`<div class="bar"><span>${t}</span><b style="--w:${w}%">${v}</b></div>`;
+const st=(b,t)=>`<div class="st"><b>${b}</b><span>${t}</span></div>`;
+const sp=(l,i,k)=>`<div class="sp" style="--k:${k||'#2563eb'}"><div>${l}</div><div class="im n${i.length}">${i.map(a=>im(...a)).join('')}</div></div>`;
+const sec=(t,h,b,c)=>`<section class="s"><span class="tag" style="background:${c||'#2563eb'}">${t}</span><h2>${h}</h2>${b}</section>`;
+const X=n=>`<i class="bx" style="width:${n}ch"></i>`;
+const D=[
+`<section class="s"><div class="hero"><div><span class="tag">THUYẾT TRÌNH</span><h1>Mạng xã hội:<br><em>Lợi ích</em> và <em>thách thức</em></h1><p>Dành cho học sinh – sinh viên</p><p>Người thuyết trình: <b id="who">Thế Bảo</b></p></div><div class="pic">${im(1)}</div></div></section>`,
+sec('MỞ ĐẦU','Một ngày bạn dùng mạng xã hội bao lâu?',sp(`<div class="qt">Một tiếng? Hai tiếng? Hay nhiều hơn?</div>`+ul(['Facebook, TikTok, Instagram, YouTube đã thành thói quen','Dùng để giải trí, cập nhật tin tức, trò chuyện, học tập','Bên cạnh lợi ích: nghiện, tin giả, bắt nạt, lừa đảo, lộ quyền riêng tư','Chúng ta đang tận dụng nó – hay đang bị nó chi phối?']),[[2]],'#2563eb')),
+sec('PHẦN 2 · KHÁI NIỆM','Mạng xã hội là gì?',sp(ul(['Nền tảng trực tuyến: tạo tài khoản, kết nối, chia sẻ nội dung','Trao đổi thông tin, tham gia cộng đồng cùng sở thích','Thông tin lan nhanh, kết nối vượt mọi khoảng cách'])+'<div class="chips"><span>Facebook · Zalo: kết nối, trao đổi</span><span>TikTok · YouTube: video</span><span>Instagram: hình ảnh, phong cách sống</span></div>',[[3,'Hệ sinh thái Meta']])),
+sec('THỐNG KÊ','Người dùng mạng xã hội tại Việt Nam',`<div class="kpi"><div class="c" style="--k:#2563eb"><b>72,7 triệu</b><span>người dùng MXH</span></div><div class="c" style="--k:#ff6b57"><b>~3 giờ/ngày</b><span>thời gian dùng trung bình</span></div><div class="c" style="--k:#0d9488"><b>2,192 tỷ USD</b><span>doanh thu quảng cáo MXH 2022 (↑12,7%)</span></div></div><div class="bars"><h3>Tỷ lệ sử dụng (%)</h3>${bar('Dân số Việt Nam dùng mạng xã hội',73.3,'73,3%')}${bar('Người dùng Internet 18–29 tuổi truy cập MXH hằng ngày',79,'79%')}</div><p class="src">Nguồn số liệu: xem slide Tài liệu tham khảo</p>`),
+sec('PHẦN 3 · LỢI ÍCH 1/2','Học tập và kết nối',sp(ul(['Video, bài giảng, tài liệu và nhóm học trực tuyến','Giữ liên lạc với bạn bè, gia đình dù ở xa – nhất là khi học, làm việc xa nhà','Tham gia cộng đồng cùng sở thích: âm nhạc, thể thao, công nghệ, học thuật']),[[8,'Học nhóm trực tuyến'],[7,'Giảng bài qua video']],'#0d9488'),'#0d9488'),
+sec('PHẦN 3 · LỢI ÍCH 2/2','Sáng tạo và cơ hội nghề nghiệp',sp(ul(['Thể hiện ý tưởng, chia sẻ sản phẩm sáng tạo','Rèn kỹ năng: làm nội dung, thiết kế, dựng video, thương hiệu cá nhân','Cá nhân, doanh nghiệp quảng bá sản phẩm, tìm khách hàng','Sinh viên: tìm thực tập, việc làm, phát triển dự án']),[[4,'Sáng tạo nội dung'],[10,'Làm nội dung chuyên nghiệp'],[13,'Livestream bán hàng'],[16,'Quay giới thiệu sản phẩm']],'#f59e0b'),'#f59e0b'),
+sec('PHẦN 4 · GIÁ TRỊ XÃ HỘI','Lan tỏa hoạt động cộng đồng',sp(ul(['Chiến dịch thiện nguyện, hiến máu, hỗ trợ người khó khăn tiếp cận nhiều người hơn','Một thông tin đúng lúc kết nối người cần giúp với người sẵn sàng giúp','Môi trường phát triển cho nhà sáng tạo trẻ và doanh nghiệp nhỏ']),[[5,'Thiện nguyện qua MXH'],[9,'Jollibee: mỗi ảnh góp 1.000đ'],[12,'MB × WeConnect 2024'],[15,'Chiến dịch tặng gạo']],'#ff6b57'),'#ff6b57'),
+sec('PHẦN 4 · GIÁO DỤC SỐ','Chuyển đổi số mở thêm cơ hội học tập',sp(ul(['UNICEF Việt Nam: các chương trình giáo dục số nâng năng lực giáo viên, mở rộng cơ hội và khả năng tiếp cận giáo dục','Lưu ý: thành tựu đến từ công nghệ số nói chung, không phải riêng mạng xã hội','Mạng xã hội là một công cụ giúp những giá trị tích cực lan tỏa rộng hơn']),[[11,'Học với thiết bị số'],[14,'Lớp học số'],[17,'Học lập trình']],'#2563eb')),
+sec('PHẦN 5 · TÁC HẠI 1/4','Nghiện và lãng phí thời gian',sp(ul(['Thiếu kiểm soát → lãng phí thời gian, ảnh hưởng học tập, sức khỏe'])+bar('Thiếu niên dùng MXH &gt;10 giờ/ngày',23.5,'4,7%')+bar('Người trẻ cố ngừng dùng nhưng không được',84,'16,8%')+bar('Lo lắng khi không được dùng',57.5,'11,5%')+'<p class="src">Thang thanh: 0–20%. Nguồn: xem slide Tài liệu tham khảo</p>',[[18,'Lướt điện thoại đêm khuya'],[25,'Kiểm tra thời gian sử dụng']],'#f59e0b'),'#ff6b57'),
+sec('PHẦN 5 · TÁC HẠI 2/4','Tin giả và thông tin sai lệch',sp(ul(['Lan truyền rất nhanh, gây hoang mang dư luận','Bài giật gân, câu view, thiếu kiểm chứng','Ví dụ: đăng tin cháy nhà bịa đặt – bị phạt 7,5 triệu đồng','Mỗi người chịu trách nhiệm với nội dung mình đăng và chia sẻ']),[[22,'Tin giả']],'#ff6b57'),'#ff6b57'),
+sec('PHẦN 5 · TÁC HẠI 3/4','Bắt nạt trực tuyến',sp(st('1/5','trẻ em là nạn nhân của bắt nạt trực tuyến (UNICEF Việt Nam)')+ul(['Lời xúc phạm, chế giễu, công kích, lan truyền hình ảnh làm tổn thương','Không dừng lại khi rời trường: theo bạn qua tin nhắn, bình luận','Một câu “đùa” có thể để lại hậu quả tâm lý lớn']),[[19,'Bắt nạt qua mạng']],'#7c3aed'),'#ff6b57'),
+sec('PHẦN 5 · TÁC HẠI 4/4','Lừa đảo và quyền riêng tư',sp(st('&gt;80%','trong 1.149 sinh viên Hà Nội từng gặp ít nhất một nguy cơ mất an toàn trên mạng (nghiên cứu 2025)')+ul(['Số điện thoại, địa chỉ, trường, hình ảnh bị thu thập, kết hợp, dùng sai mục đích','Giả mạo tài khoản, lừa chuyển tiền, chiếm đoạt tài khoản']),[[20,'Dữ liệu bị đánh cắp'],[23,'Thông tin cá nhân bị lộ']],'#2563eb'),'#ff6b57'),
+sec('KINH NGHIỆM CÁ NHÂN 1/2','Ví dụ: một email đe dọa',`<div class="sp" style="--k:#f59e0b;grid-template-columns:1.3fr .7fr"><div class="mail"><div class="mh"><div class="av"></div><div class="nm">${X(7)} <span style="color:#9aa0a6">16:04</span><small>to me ▾</small></div><div class="ic">☺ ↩ ⋮</div></div><p>It is about to be christmas and here I'm gonna ${X(5)} myself, before that happens I will interrupt your christmas, this isn't a dox since you ${X(7)} gave it away</p><p>Astara's name : ${X(14)}<br>Her possible lil bro : ${X(14)}<br>School : ${X(16)}</p><p>Next (no ${X(7)} scratches, ${X(4)} is reason and my target)<br>${X(4)}'s fb : ${X(18)}<br>Gmail : ${X(14)}<br>School (50/50) : ${X(16)} (lines up with ${X(7)})<br>Lives in : ${X(6)} (50/50), ${X(10)} (50/50), ${X(12)}, ${X(11)} in Vietnam</p><p>I obtained all this because you're a Jeanine simp hahaha ${X(7)}, ${X(7)} was stupid enough to tell her facebook, I received so much pictures from her classmates like ${X(7)} and even there you commented.</p><p>After 6 hours I'm ${X(16)}</p><p class="ang">💢💢💢💢💢💢</p><p class="cap">Ví dụ minh họa – nội dung giả định, thông tin đã được che</p></div><div>${ul(['<b>Đe dọa:</b> dọa tự làm hại bản thân và phá bĩnh người khác','<b>Lộ thông tin cá nhân:</b> tên, trường, nơi ở, Facebook, Gmail bị gom lại','<b>Thu thập từ bạn bè:</b> ảnh, bình luận công khai bị dùng để truy ra danh tính','<b>Gây áp lực, đổ lỗi:</b> đếm ngược “sau 6 giờ”, nói bạn là lý do'])}</div></div>`,'#f59e0b'),
+sec('KINH NGHIỆM CÁ NHÂN 2/2','Gặp tình huống như vậy nên làm gì?',sp(ul(['Giữ lại bằng chứng, không phát tán thêm thông tin cá nhân','Báo cáo nội dung cho nền tảng','Báo người lớn đáng tin cậy hoặc cơ quan có trách nhiệm khi có nguy cơ mất an toàn (111 – bảo vệ trẻ em, 113 – công an)','Lời đe dọa tự làm hại hay làm hại người khác không phải trò đùa'])+'<div class="lesson" style="font-size:23px">💡 Đừng đánh đổi quyền riêng tư và sự an toàn chỉ để đổi lấy sự tiện lợi.</div>',[[24,'Rủi ro nằm trong thông tin vô tình để lộ']],'#f59e0b'),'#f59e0b'),
+sec('GIẢI PHÁP','Sử dụng mạng xã hội có trách nhiệm',`<div class="g g4" style="--n:4">${[[27,'Chọn lọc nội dung','Kiểm chứng nguồn, chọn nội dung phù hợp','#0d9488'],[25,'Kiểm soát thời gian','Đặt giới hạn sử dụng, hẹn giờ','#f59e0b'],[26,'Bảo vệ thông tin','Quyền riêng tư, mật khẩu mạnh, cảnh giác link lạ','#7c3aed'],[6,'Chịu trách nhiệm','Cân nhắc trước khi đăng, chia sẻ, bình luận','#2563eb']].map(([n,h,t,k])=>`<div class="c" style="--k:${k}">${im(n)}<h3>${h}</h3><p>${t}</p></div>`).join('')}</div>`),
+sec('TƯƠNG TÁC','Thảo luận cùng khán giả',`<div class="g" style="align-content:center;gap:34px"><div class="q" style="--k:#2563eb"><b>1</b>Một ngày bạn dùng mạng xã hội khoảng bao lâu?</div><div class="q" style="--k:#0d9488"><b>2</b>Bạn đã bao giờ gặp tin giả? Bạn kiểm chứng thế nào?</div><div class="q" style="--k:#f59e0b"><b>3</b>Làm sao cân bằng giữa học tập và mạng xã hội?</div><div class="q" style="--k:#ff6b57"><b>4</b>Bạn sẽ làm gì khi gặp tin nhắn đe dọa hoặc nghi lừa đảo?</div></div>`),
+sec('KẾT LUẬN','Mạng xã hội là công cụ có hai mặt',`<div class="g"><div class="c" style="--k:#0d9488"><h3>✅ Một mặt</h3><p>Học tập, kết nối, sáng tạo, tiếp cận tri thức, mở ra nhiều cơ hội phát triển.</p></div><div class="c" style="--k:#ff6b57"><h3>⚠️ Mặt khác</h3><p>Nếu thiếu kiểm soát: lãng phí thời gian, ảnh hưởng tinh thần, tin giả, bắt nạt, lừa đảo, lộ quyền riêng tư.</p></div></div><div class="lesson">“Hãy làm chủ mạng xã hội, đừng để mạng xã hội làm chủ chúng ta.”</div><div class="cta" style="color:#ff6b57">Cảm ơn thầy cô và các bạn đã lắng nghe! 🙏</div>`,'#7c3aed'),
+sec('NGUỒN','Tài liệu tham khảo',`<ul class="rf"><li><b>1. Scientific Reports (2025)</b><a href="https://www.nature.com/articles/s41598-025-19175-4" target="_blank" rel="noopener">https://www.nature.com/articles/s41598-025-19175-4</a></li><li><b>2. Đặng Vân Trang (2025)</b><a href="https://vjol.info.vn/halong/vi/article/view/127900/" target="_blank" rel="noopener">https://vjol.info.vn/halong/vi/article/view/127900/</a></li><li><b>3. UNICEF – Cyberbullying</b><a href="https://www.unicef.org/vietnam/press-releases/cyberbullying-digital-world-may-be-virtual-harm-children-real" target="_blank" rel="noopener">https://www.unicef.org/vietnam/press-releases/cyberbullying-digital-world-may-be-virtual-harm-children-real</a></li><li><b>4. UNICEF – Online child protection</b><a href="https://www.unicef.org/vietnam/press-releases/viet-nam-strives-build-safer-digital-environment-protect-children-online" target="_blank" rel="noopener">https://www.unicef.org/vietnam/press-releases/viet-nam-strives-build-safer-digital-environment-protect-children-online</a></li><li><b>5. UNESCO – Digital transformation in education</b><a href="https://www.unesco.org/sdg4education2030/en/knowledge-hub/advancing-equitable-and-inclusive-digital-transformation-education-viet-nam" target="_blank" rel="noopener">https://www.unesco.org/sdg4education2030/en/knowledge-hub/advancing-equitable-and-inclusive-digital-transformation-education-viet-nam</a></li><li><b>6. UNICEF – A New Window to Learning</b><a href="https://www.unicef.org/vietnam/stories/new-window-learning" target="_blank" rel="noopener">https://www.unicef.org/vietnam/stories/new-window-learning</a></li><li><b>7. UNICEF – AI in education</b><a href="https://www.unicef.org/vietnam/vi/nhung-cau-chuyen/unicef-tang-cuong-nang-luc-giao-vien-tri-tue-nhan-tao" target="_blank" rel="noopener">https://www.unicef.org/vietnam/vi/nhung-cau-chuyen/unicef-tang-cuong-nang-luc-giao-vien-tri-tue-nhan-tao</a></li></ul><p class="src">Số liệu khác: DataReportal (2024), Báo Tiền Phong (2025), Tạp chí Công Thương (2021) [bổ sung link]. Ảnh: Dân trí, Meta, Jollibee Vietnam, MB × WeConnect, Thế Giới Di Động – Điện máy XANH và ảnh minh họa khác [ghi nguồn].</p>`),
+`<section class="s cr"><canvas id="vhs" width="1280" height="720"></canvas></section>`
+];
+/* ---------- credit: mỗi lần bấm hiện một tên ---------- */
+const CR=[['Thực hiện bởi','Thế Bảo'],['Chỉ đạo thiết kế','Lã Ngọc Trường'],['Chỉ đạo thiết kế','Nguyễn Đức Tú'],['Tổng hợp nội dung','Vũ Gia Huy'],['Tổng hợp nội dung','Hoàng Văn Anh Tuấn'],['Kịch bản','Nguyễn Tuấn Đạt'],['Kịch bản','Đoàn Anh Khoa'],['Kiểm duyệt chất lượng','Đào Văn Đạt']];
+function cname(k){vSet(k<1?null:CR[k-1])}
+
+/* =====================================================================
+   FONT VHS TỰ CHẾ (không cần file font): bitmap 5×7 vẽ bằng canvas.
+   Dấu tiếng Việt (â ê ô ă ơ ư đ + 5 thanh) được ghép động từ Unicode NFD,
+   nên tên nào cũng chạy được. Chữ in HOA như OSD của đầu băng VHS.
+   ===================================================================== */
+const GL={' ':'.....|.....|.....|.....|.....|.....|.....'.split('|')};
+`A .###.|#...#|#...#|#####|#...#|#...#|#...#
+B ####.|#...#|#...#|####.|#...#|#...#|####.
+C .###.|#...#|#....|#....|#....|#...#|.###.
+D ####.|#...#|#...#|#...#|#...#|#...#|####.
+Đ .####.|.#...#|.#...#|###..#|.#...#|.#...#|.####.
+E #####|#....|#....|####.|#....|#....|#####
+F #####|#....|#....|####.|#....|#....|#....
+G .###.|#...#|#....|#.###|#...#|#...#|.###.
+H #...#|#...#|#...#|#####|#...#|#...#|#...#
+I .###.|..#..|..#..|..#..|..#..|..#..|.###.
+J ..###|...#.|...#.|...#.|...#.|#..#.|.##..
+K #...#|#..#.|#.#..|##...|#.#..|#..#.|#...#
+L #....|#....|#....|#....|#....|#....|#####
+M #...#|##.##|#.#.#|#.#.#|#...#|#...#|#...#
+N #...#|##..#|#.#.#|#..##|#...#|#...#|#...#
+O .###.|#...#|#...#|#...#|#...#|#...#|.###.
+P ####.|#...#|#...#|####.|#....|#....|#....
+Q .###.|#...#|#...#|#...#|#.#.#|#..#.|.##.#
+R ####.|#...#|#...#|####.|#.#..|#..#.|#...#
+S .####|#....|#....|.###.|....#|....#|####.
+T #####|..#..|..#..|..#..|..#..|..#..|..#..
+U #...#|#...#|#...#|#...#|#...#|#...#|.###.
+V #...#|#...#|#...#|#...#|#...#|.#.#.|..#..
+W #...#|#...#|#...#|#.#.#|#.#.#|##.##|#...#
+X #...#|#...#|.#.#.|..#..|.#.#.|#...#|#...#
+Y #...#|#...#|.#.#.|..#..|..#..|..#..|..#..
+Z #####|....#|...#.|..#..|.#...|#....|#####
+0 .###.|#...#|#..##|#.#.#|##..#|#...#|.###.
+1 ..#..|.##..|..#..|..#..|..#..|..#..|.###.
+2 .###.|#...#|....#|...#.|..#..|.#...|#####
+3 ####.|....#|....#|.###.|....#|....#|####.
+4 ...#.|..##.|.#.#.|#..#.|#####|...#.|...#.
+5 #####|#....|####.|....#|....#|#...#|.###.
+6 .###.|#....|#....|####.|#...#|#...#|.###.
+7 #####|....#|...#.|..#..|.#...|.#...|.#...
+8 .###.|#...#|#...#|.###.|#...#|#...#|.###.
+9 .###.|#...#|#...#|.####|....#|....#|.###.
+. .....|.....|.....|.....|.....|..#..|..#..
+, .....|.....|.....|.....|.....|..#..|.#...
+: .....|.....|..#..|.....|.....|..#..|.....
+- .....|.....|.....|.###.|.....|.....|.....
+/ ....#|....#|...#.|..#..|.#...|#....|#....
+' ..#..|..#..|.#...|.....|.....|.....|.....
+? .###.|#...#|....#|...#.|..#..|.....|..#..
+▶ #....|##...|###..|####.|###..|##...|#....`.split('\n').forEach(l=>{GL[l[0]]=l.slice(2).split('|')});
+/* dấu: danh sách điểm ảnh [x,y]; y<0 = phía trên chữ, y=8 = dưới chữ */
+const MK={
+ '\u0301':[[2,-1],[3,-2]],                 /* sắc */
+ '\u0300':[[1,-2],[2,-1]],                 /* huyền */
+ '\u0309':[[1,-3],[2,-3],[3,-2],[2,-1]],   /* hỏi */
+ '\u0303':[[0,-2],[1,-3],[2,-2],[3,-3]],   /* ngã */
+ '\u0323':[[2,8]],                         /* nặng */
+ '\u0302':[[1,-1],[2,-2],[3,-1]],          /* mũ â ê ô */
+ '\u0306':[[1,-2],[2,-1],[3,-2]],          /* trăng ă */
+ '\u031B':[[5,0],[5,1]]                    /* râu ơ ư */
+};
+const TONE='\u0300\u0301\u0309\u0303',ADV=it=>(GL[it.c]||GL['?'])[0].length+1+(it.m.includes('\u031B')?1:0);
+function lay(str){const o=[];for(const ch of str.toUpperCase().normalize('NFD')){if(MK[ch]&&o.length)o[o.length-1].m.push(ch);else o.push({c:ch,m:[]})}return o}
+function glyph(c,it,x,s,oy){
+  const g=GL[it.c]||GL['?'];
+  for(let r=0;r<7;r++)for(let q=0;q<g[0].length;q++)if(g[r][q]==='#')c.fillRect(x+q*s,oy+r*s,s,s);
+  const shape=it.m.includes('\u0302')||it.m.includes('\u0306');
+  for(const m of it.m){const dy=shape&&TONE.includes(m)?-2:0;for(const[px,py]of MK[m])c.fillRect(x+px*s,oy+(py+dy)*s,s,s)}
+}
+const FC=new Map();
+/* mk3: dựng 3 lớp (trắng / đỏ / lục lam) để tách màu kiểu băng từ */
+function mk3(str,s){
+  const key=s+'|'+str;if(FC.has(key))return FC.get(key);
+  const L=lay(str);let W=2*s;for(const it of L)W+=ADV(it)*s;
+  const o={s};
+  [['w','#fff'],['r','#ff2a4d'],['c','#18e6ff']].forEach(([n,col])=>{
+    const cv=document.createElement('canvas');cv.width=W;cv.height=14*s;const c=cv.getContext('2d');c.fillStyle=col;
+    let x=s;for(const it of L){glyph(c,it,x,s,5*s);x+=ADV(it)*s}o[n]=cv});
+  FC.set(key,o);return o;
+}
+const fitT=(str,list,max)=>{for(const s of list){const t=mk3(str,s);if(t.w.width<=max)return t}return mk3(str,list[list.length-1])};
+
+/* =====================================================================
+   MÀN HÌNH CREDIT: canvas VHS (nhiễu, tracking, tách màu, OSD, scanline)
+   ===================================================================== */
+const V={run:0,boost:0,shown:null,born:0,dying:0,tm:0,raf:0,off:754,jEnd:0,nextJ:0,last:0,t0:0};
+const MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+function vInit(){
+  if(V.x)return;
+  V.cv=$('#vhs');V.x=V.cv.getContext('2d');
+  V.nz=document.createElement('canvas');V.nz.width=256;V.nz.height=144;V.nzx=V.nz.getContext('2d');V.nd=V.nzx.createImageData(256,144);
+  const p=document.createElement('canvas');p.width=1;p.height=4;const q=p.getContext('2d');q.fillStyle='rgba(0,0,0,.38)';q.fillRect(0,2,1,2);V.sp=V.x.createPattern(p,'repeat');
+  const g=document.createElement('canvas');g.width=1280;g.height=720;const r=g.getContext('2d'),gr=r.createRadialGradient(640,360,260,640,360,820);
+  gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.75)');r.fillStyle=gr;r.fillRect(0,0,1280,720);V.vg=g;
+  const d=new Date();V.o1=mk3('▶ PLAY',4);V.o2=mk3('SP',4);V.o3=mk3(MON[d.getMonth()]+' '+d.getDate()+' '+d.getFullYear(),4);V.o5=mk3('TRACKING',4);
+}
+function vSet(it){
+  vInit();clearTimeout(V.tm);const now=performance.now();
+  const live=V.shown&&!(V.dying&&now-V.dying>=240);
+  if(!it){if(live&&!V.dying)V.dying=now;return}
+  const go=()=>{V.shown={r:fitT(it[0],[4,3],900),n:fitT(it[1],[9,8,7,6,5],1160)};V.born=performance.now();V.dying=0};
+  if(live){if(!V.dying)V.dying=now;V.tm=setTimeout(go,Math.max(0,240-(now-V.dying)))}else go();
+}
+function vOn(){vInit();if(V.run)return;V.run=1;V.t0=V.last=performance.now();V.boost=1;V.nextJ=V.t0+2600;V.raf=requestAnimationFrame(vFrame)}
+function vOff(){V.run=0;cancelAnimationFrame(V.raf)}
+const hms=n=>{n|=0;return Math.floor(n/3600)+':'+String(Math.floor(n/60)%60).padStart(2,'0')+':'+String(n%60).padStart(2,'0')};
+function vFrame(now){
+  if(!V.run)return;
+  V.raf=requestAnimationFrame(vFrame);
+  const x=V.x,W=1280,H=720,t=Math.max(0,(now-V.t0)/1000),dt=Math.min(.1,Math.max(0,(now-V.last)/1000));V.last=now;
+  V.boost=Math.max(0,V.boost-dt*.7);const B=V.boost;
+  if(now>V.nextJ){V.jEnd=now+110+Math.random()*120;V.nextJ=now+2800+Math.random()*4200}
+  const jump=now<V.jEnd;
+  x.globalCompositeOperation='source-over';x.globalAlpha=1;x.fillStyle='#040508';x.fillRect(0,0,W,H);
+  /* tuyết nhiễu */
+  const d=V.nd.data,na=8+B*40,nb=26+B*90;
+  for(let i=0;i<d.length;i+=4){d[i]=d[i+1]=d[i+2]=Math.random()*255;d[i+3]=na+Math.random()*nb}
+  V.nzx.putImageData(V.nd,0,0);x.imageSmoothingEnabled=false;x.drawImage(V.nz,0,0,W,H);
+  /* dải tracking trôi lên */
+  const bands=[{y:H-((t*70+200)%(H+300))+60,k:16}];
+  if(B>.05)bands.push({y:H-((t*210)%(H+300))+60,k:30*B},{y:((t*140)%(H+300))-60,k:-22*B});
+  for(const b of bands){
+    x.fillStyle='rgba(255,255,255,.05)';x.fillRect(0,b.y-14,W,28);
+    for(let i=0;i<10;i++){x.fillStyle='rgba(255,255,255,'+(.06+Math.random()*.22)+')';x.fillRect(Math.random()*W,b.y+(Math.random()-.5)*30,50+Math.random()*320,1+Math.random()*2)}
+  }
+  /* độ lệch ngang theo từng hàng */
+  const ds=(y,a)=>{
+    let v=Math.sin(y*.035+t*2.6)*.9+Math.sin(y*.011-t*1.3)*.7;
+    for(const b of bands)v+=b.k*Math.exp(-Math.pow((y-b.y)/18,2));
+    v+=Math.sin(y*.07+t*13)*B*9;
+    if(jump)v+=(Math.random()-.5)*26;
+    if(a)v+=(Math.random()-.5)*a*60;
+    return v;
+  };
+  /* vẽ 1 dòng chữ theo lát 4px: lệch + tách đỏ/lục lam + quầng */
+  x.globalCompositeOperation='lighter';
+  const dr=(T,cx,top,al,a)=>{
+    const w=T.w.width,h=T.w.height,x0=Math.round(cx-w/2),sp=2+B*5+(a||0)*5+(jump?3:0);
+    for(let sy=0;sy<h;sy+=4){
+      const y=top+sy,o=ds(y,a)|0;
+      x.globalAlpha=al*.85;x.drawImage(T.r,0,sy,w,4,x0+o-sp,y,w,4);x.drawImage(T.c,0,sy,w,4,x0+o+sp,y,w,4);
+      x.globalAlpha=al*.2;x.drawImage(T.w,0,sy,w,4,x0+o+3,y,w,4);
+      x.globalAlpha=al;x.drawImage(T.w,0,sy,w,4,x0+o,y,w,4);
+    }
+  };
+  /* tên credit */
+  const s=V.shown;
+  if(s){
+    const age=now-V.born;let al=1,a=Math.max(0,1-age/520);
+    if(age<420)al=Math.random()<.25+age/560?1:.12;
+    if(V.dying){const u=Math.min(1,(now-V.dying)/240);al*=1-u;a=Math.max(a,u)}
+    if(al>.01){dr(s.r,640,450-5*s.r.s,al,a);dr(s.n,640,512-5*s.n.s,al,a)}
+  }
+  /* OSD đầu băng */
+  const oa=Math.min(1,t/.5)*(.9+Math.random()*.1);
+  if(oa>.02){
+    const c=mk3(hms(t+V.off),4);
+    dr(V.o1,56+V.o1.w.width/2,24,oa,0);dr(V.o2,1280-56-V.o2.w.width/2,24,oa,0);
+    dr(c,56+c.w.width/2,620,oa,0);dr(V.o3,1280-56-V.o3.w.width/2,620,oa,0);
+    if(B>.2&&((now/220)|0)%2===0)dr(V.o5,640,620,oa,0);
+  }
+  /* nhiễu đầu từ ở mép dưới */
+  x.globalCompositeOperation='source-over';
+  for(let i=0;i<26;i++){x.fillStyle='rgba(255,255,255,'+Math.random()*.5+')';x.fillRect(Math.random()*W*.5,H-16+((Math.random()*16)|0),W*(.3+Math.random()*.7),1+Math.random()*2)}
+  x.globalAlpha=1;
+  if(jump){x.fillStyle='rgba(255,255,255,.05)';x.fillRect(0,0,W,H)}
+  x.fillStyle='rgba(0,0,0,'+Math.random()*.07+')';x.fillRect(0,0,W,H);
+  x.fillStyle=V.sp;x.fillRect(0,0,W,H);
+  x.drawImage(V.vg,0,0);
+}
+
+/* =====================================================================
+   CHUYỂN CẢNH: slide Tài liệu tham khảo  ⇄  credit
+   xé hình theo dải ngang -> tuyết nhiễu cuộn -> hiện credit
+   ===================================================================== */
+let busy=0,TV;
+function tvInit(){
+  if(TV)return;
+  const n=document.createElement('canvas');n.width=320;n.height=180;const nx=n.getContext('2d');
+  TV={cv:$('#tvc'),n,nx,d:nx.createImageData(320,180)};TV.x=TV.cv.getContext('2d');
+}
+function mkSlices(src){
+  const w=document.createElement('div'),parts=[],cuts=[0];w.className='gx';
+  let y=0;while(y<720){y+=Math.round(24+Math.random()*80);cuts.push(Math.min(y,720))}
+  for(let i=0;i<cuts.length-1;i++){
+    const d=document.createElement('div');d.className='gs';d.style.clipPath='inset('+cuts[i]+'px 0 '+(720-cuts[i+1])+'px 0)';
+    const c=src.cloneNode(true);c.style.animation='none';c.classList.add('on');d.appendChild(c);w.appendChild(d);parts.push(d);
+  }
+  return{w,parts};
+}
+function snow(a,t){
+  const x=TV.x,d=TV.d.data;
+  for(let i=0;i<d.length;i+=4){d[i]=d[i+1]=d[i+2]=Math.random()*255;d[i+3]=255}
+  TV.nx.putImageData(TV.d,0,0);
+  x.globalAlpha=a;x.imageSmoothingEnabled=false;
+  const ro=((t*1.1)%720)|0;x.drawImage(TV.n,0,ro,1280,720);x.drawImage(TV.n,0,ro-720,1280,720);
+  x.fillStyle='rgba(0,0,0,.5)';x.fillRect(0,((ro*1.7)%780)-60,1280,70);
+  x.fillStyle='rgba(255,255,255,.25)';x.fillRect(0,((ro*1.7)%780)+8,1280,3);
+  x.globalAlpha=1;
+}
+function tv(from,to,full){
+  busy=1;tvInit();
+  const fwd=to>from,x=TV.x,t0=performance.now(),T=fwd?1650:700,SW=fwd?650:90,FD=fwd?900:150;
+  let gx=null,done=0,sw=0,lu=0;
+  if(fwd){gx=mkSlices(S[from]);$('#stage').appendChild(gx.w)}
+  const swap=()=>{if(sw)return;sw=1;if(gx){gx.w.remove();gx=null}show0(to,full)};
+  const end=()=>{if(done)return;swap();done=1;busy=0;x.clearRect(0,0,1280,720)};
+  setTimeout(end,T+600);
+  function fr(now){
+    if(done)return;
+    const t=now-t0;x.clearRect(0,0,1280,720);
+    if(gx){
+      const p=Math.min(1,t/SW);
+      if(now-lu>55){lu=now;gx.parts.forEach(d=>{
+        const on=Math.random()<.25+.6*p;
+        d.style.transform=on?'translateX('+(((Math.random()-.5)*2*(14+300*p*p))|0)+'px)':'';
+        d.style.filter=on&&Math.random()<.35?'hue-rotate('+((Math.random()*360)|0)+'deg) saturate('+(1.4+Math.random()*2).toFixed(1)+') contrast(1.3)':'';
+      })}
+      const cols=['rgba(255,255,255,.55)','rgba(0,0,0,.5)','rgba(0,230,255,.45)','rgba(255,40,80,.45)'];
+      for(let i=0,n=3+p*14;i<n;i++){x.fillStyle=cols[(Math.random()*4)|0];x.fillRect(Math.random()*1280,Math.random()*720,100+Math.random()*700,2+Math.random()*(8+30*p))}
+    }
+    let a=0;
+    if(fwd){a=t<450?0:t<SW?(t-450)/(SW-450):t<FD?1:Math.max(0,1-(t-FD)/(T-FD))}
+    else a=t<FD?.95:Math.max(0,1-(t-FD)/(T-FD));
+    if(t>FD&&Math.random()<.12)a*=.5;
+    if(a>0)snow(a,t);
+    if(t>=SW)swap();
+    if(t>=T){end();return}
+    requestAnimationFrame(fr);
+  }
+  requestAnimationFrame(fr);
+}
+/* ---------- máy chiếu ---------- */
+function fit(){const k=Math.min(innerWidth/1280,(innerHeight-18)/720);$('#stage').style.transform=`translate(${(innerWidth-1280*k)/2}px,${(innerHeight-18-720*k)/2}px) scale(${k})`}
+const SEL='.sp li,.kpi .c,.g>.c,.chips span,.st,.bar,.tr p,.q,.lesson,.cta,.qt';
+let FR=[],k=0;
+const isCr=i=>S[i].classList.contains('cr'),cnt=i=>isCr(i)?CR.length:FR[i].length;
+function build(){FR=S.map(s=>[...s.querySelectorAll(SEL)]);FR.forEach(a=>a.forEach(e=>e.classList.add('f')))}
+function paint(){isCr(cur)?cname(k):FR[cur].forEach((e,j)=>e.classList.toggle('v',j<k))}
+function sync(){conn&&conn.open&&conn.send({t:'i',i:cur+1,n:S.length,k,m:cnt(cur)})}
+function show0(i,full){cur=Math.max(0,Math.min(S.length-1,i));S.forEach((e,j)=>e.classList.toggle('on',j==cur));$('#bar').style.width=(cur+1)/S.length*100+'%';$('#num').textContent=(cur+1)+' / '+S.length;document.documentElement.classList.toggle('credit',isCr(cur));k=full?cnt(cur):0;isCr(cur)?vOn():vOff();paint();sync()}
+function show(i,full){
+  const to=Math.max(0,Math.min(S.length-1,i)),L=S.length-1;
+  const edge=(cur===L-1&&to===L)||(cur===L&&to===L-1);
+  if(edge&&!matchMedia('(prefers-reduced-motion:reduce)').matches)tv(cur,to,full);else show0(i,full);
+}
+function next(){if(busy)return;if(k<cnt(cur)){k++;paint();sync()}else if(cur<S.length-1)show(cur+1)}
+function prev(){if(busy)return;if(k>0){k--;paint();sync()}else if(cur>0)show(cur-1,true)}
+function qr(u){try{const q=qrcode(0,'M');q.addData(u);q.make();$('#qr').innerHTML=q.createSvgTag(5,0)}catch(e){}}
+function host(){
+  const code=String(1000+Math.floor(Math.random()*9000));
+  peer=new Peer(P+code);
+  peer.on('open',()=>{$('#code').textContent=code;const u=location.href.split('#')[0]+'#remote='+code;$('#url').textContent=u;qr(u);$('#st').textContent='Đang chờ điện thoại…'});
+  peer.on('error',e=>{if(e.type==='unavailable-id'){peer.destroy();host()}else $('#st').textContent='Lỗi mạng: '+e.type});
+  peer.on('disconnected',()=>peer.reconnect());
+  peer.on('connection',c=>{
+    conn&&conn.close();conn=c;
+    c.on('open',()=>{$('#st').textContent='✅ Đã kết nối';$('#pair').classList.remove('open');sync()});
+    c.on('data',d=>{
+      if(d.t==='n')next();else if(d.t==='p')prev();
+      else if(d.t==='m'){$('#ptr').style.left=d.x*100+'%';$('#ptr').style.top=d.y*(innerHeight-18)/innerHeight*100+'%'}
+      else if(d.t==='s')$('#ptr').hidden=!d.on});
+    c.on('close',()=>{$('#st').textContent='Mất kết nối – đang chờ lại';$('#ptr').hidden=true;$('#pair').classList.add('open')})})}
+
+async function pon(){$('#pon').hidden=true;$('#pb').hidden=false;$('#st').textContent='Đang tải…';try{await libs()}catch(e){$('#st').textContent='Cần internet để bật';$('#pon').hidden=false;return}host()}
+function poff(){peer&&peer.destroy();peer=conn=null;$('#ptr').hidden=true;$('#pb').hidden=true;$('#pon').hidden=false;$('#pair').classList.remove('open')}
+function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+if(!RC){
+  $('#stage').innerHTML=D.join('')+'<canvas id="tvc" width="1280" height="720"></canvas>';S=[...document.querySelectorAll('.s')];
+  build();fit();show(0);addEventListener('resize',fit);$('#stage').onclick=e=>{if(!e.target.closest('a'))next()};
+  addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown',' '].includes(e.key))next();
+    else if(['ArrowLeft','PageUp'].includes(e.key))prev();
+    else if(e.key==='f'||e.key==='F')fs();else if(e.key==='r'||e.key==='R')$('#pair').classList.toggle('open')});
+  $('#hp').onclick=()=>$('#pair').classList.toggle('open');$('#hf').onclick=fs;$('#pon').onclick=pon;$('#poff').onclick=poff;
+}
+/* ---------- điện thoại ---------- */
+function remote(){
+  const send=m=>conn&&conn.open&&conn.send(m),buzz=()=>navigator.vibrate&&navigator.vibrate(12);
+  let px=.5,py=.5,pointing=false,flat=true,sens=1.6,last=0,ls=0,ok=false,code=(location.hash.match(/remote=(\d{4})/)||[])[1];
+  function connect(c){
+    code=c;$('#rs').textContent='Đang kết nối…';peer&&peer.destroy();peer=new Peer();
+    peer.on('open',()=>{conn=peer.connect(P+c,{serialization:'json'});
+      conn.on('open',()=>{$('#rs').textContent='✅ Đã kết nối ('+c+')';$('#jn').style.display='none';navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})});
+      conn.on('data',d=>{if(d.t==='i')$('#rn').textContent='Slide '+d.i+' / '+d.n+(d.m?' · ý '+d.k+'/'+d.m:'')});
+      conn.on('close',()=>{$('#rs').textContent='Mất kết nối…';setTimeout(()=>connect(c),2000)})});
+    peer.on('error',e=>{$('#rs').textContent='Chưa thấy máy chiếu ('+e.type+') – đang thử lại';setTimeout(()=>connect(c),3000)})}
+  if(code)connect(code);else{$('#jn').style.display='flex';$('#jb').onclick=()=>{const v=$('#ji').value.trim();if(/^\d{4}$/.test(v))connect(v)}}
+  $('#pv').onclick=()=>{send({t:'p'});buzz()};$('#nx').onclick=()=>{send({t:'n'});buzz()};
+    $('#rcn').onclick=()=>{px=py=.5;send({t:'m',x:px,y:py})};
+  $('#sn').oninput=e=>sens=+e.target.value;
+  /* touchpad: kéo ngón tay để di chuyển con trỏ (tương đối), như KDE Connect */
+  const c01=v=>Math.max(0,Math.min(1,v)),pad=$('#pad');let lx=0,ly=0;
+  pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);pointing=true;lx=e.clientX;ly=e.clientY;pad.classList.add('hot');send({t:'m',x:px,y:py});send({t:'s',on:1})};
+  pad.onpointermove=e=>{if(!pointing)return;
+    const dx=e.clientX-lx,dy=e.clientY-ly,n=performance.now();lx=e.clientX;ly=e.clientY;
+    px=c01(px+dx*sens/400);py=c01(py+dy*sens*1.78/400);
+    if(n-ls>25){ls=n;send({t:'m',x:px,y:py})}};
+  pad.onpointerup=pad.onpointercancel=()=>{pointing=false;pad.classList.remove('hot');send({t:'m',x:px,y:py});send({t:'s',on:0})};
+  pad.oncontextmenu=e=>e.preventDefault();
+}
+
+if(RC)libs().then(remote).catch(()=>{$('#rs').textContent='Không tải được thư viện – cần internet'});
+</script>
+</body></html>
