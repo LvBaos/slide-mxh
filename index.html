@@ -107,7 +107,7 @@ html.credit,html.credit body{background:#000}.credit footer,.credit #num{color:#
 <div><h1>Điều khiển trình chiếu</h1><small id="rs">Chưa kết nối</small> · <small id="rn"></small></div>
 <div id="jn"><input id="ji" inputmode="numeric" maxlength="4" placeholder="Nhập mã 4 số"><button id="jb">Nối</button></div>
 <div class="row"><button class="nb" id="pv">←</button><button class="nb" id="nx">→</button></div>
-<div id="pad">Giữ để dùng con trỏ<br>nghiêng điện thoại: trái · phải · lên · xuống</div>
+<div id="pad">Touchpad<br>chạm và kéo ngón tay để di chuyển con trỏ</div>
 <div class="tools"><button id="rcn">Căn giữa</button><input id="sn" type="range" min=".5" max="4" step=".1" value="1.6" aria-label="Độ nhạy"></div>
 </main>
 <footer>created by bao - part of T26R - hosted by github</footer>
@@ -203,29 +203,14 @@ function remote(){
   $('#pv').onclick=()=>{send({t:'p'});buzz()};$('#nx').onclick=()=>{send({t:'n'});buzz()};
     $('#rcn').onclick=()=>{px=py=.5;send({t:'m',x:px,y:py})};
   $('#sn').oninput=e=>sens=+e.target.value;
-  async function sensors(){
-    if(ok)return true;
-    try{if(window.DeviceMotionEvent&&DeviceMotionEvent.requestPermission&&await DeviceMotionEvent.requestPermission()!=='granted')return false}catch(e){return false}
-    addEventListener('devicemotion',mv);return ok=true}
-  /* gia tốc kế: nghiêng điện thoại như đẩy cần điều khiển (trái/phải/lên/xuống), lấy tư thế lúc chạm làm điểm giữa */
-  const ios=/iP(hone|ad|od)/.test(navigator.userAgent),R=180/Math.PI,c01=v=>Math.max(0,Math.min(1,v));let a0=null,ax=0,ay=0,az=9.8;
-  const dz=d=>{const m=Math.abs(d)-5;return m>0?Math.sign(d)*Math.min(m,30)/30:0};
-  function mv(e){
-    const g=e.accelerationIncludingGravity,n=performance.now();
-    if(!g||g.x==null)return;
-    ax+=(g.x-ax)*.3;ay+=(g.y-ay)*.3;az+=(g.z-az)*.3;
-    if(!pointing){last=n;return}
-    const r=Math.atan2(ios?ax:-ax,Math.hypot(ay,az))*R,p=Math.atan2(ay,az)*R;
-    if(!a0)a0=[r,p];
-    const dt=Math.min((n-last)/1000,.05);last=n;
-    let dp=p-a0[1];dp-=360*Math.round(dp/360);
-    px=c01(px+dz(r-a0[0])*dt*sens*.9);
-    py=c01(py-dz(dp)*dt*sens*.9);
-    if(n-ls>30){ls=n;send({t:'m',x:px,y:py})}}
-  const pad=$('#pad');
-  pad.onpointerdown=async e=>{pad.setPointerCapture(e.pointerId);if(!await sensors()){pad.textContent='Không có quyền cảm biến';return}
-    pointing=true;a0=null;last=performance.now();pad.classList.add('hot');send({t:'m',x:px,y:py});send({t:'s',on:1})};
-  pad.onpointerup=pad.onpointercancel=()=>{pointing=false;pad.classList.remove('hot');send({t:'s',on:0})};
+  /* touchpad: kéo ngón tay để di chuyển con trỏ (tương đối), như KDE Connect */
+  const c01=v=>Math.max(0,Math.min(1,v)),pad=$('#pad');let lx=0,ly=0;
+  pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);pointing=true;lx=e.clientX;ly=e.clientY;pad.classList.add('hot');send({t:'m',x:px,y:py});send({t:'s',on:1})};
+  pad.onpointermove=e=>{if(!pointing)return;
+    const dx=e.clientX-lx,dy=e.clientY-ly,n=performance.now();lx=e.clientX;ly=e.clientY;
+    px=c01(px+dx*sens/400);py=c01(py+dy*sens*1.78/400);
+    if(n-ls>25){ls=n;send({t:'m',x:px,y:py})}};
+  pad.onpointerup=pad.onpointercancel=()=>{pointing=false;pad.classList.remove('hot');send({t:'m',x:px,y:py});send({t:'s',on:0})};
   pad.oncontextmenu=e=>e.preventDefault();
 }
 
